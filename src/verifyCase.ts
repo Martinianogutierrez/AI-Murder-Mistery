@@ -1,0 +1,57 @@
+import * as fs from 'fs';
+import { CaseFile } from './schemas.js';
+
+function verifyCase(filePath: string) {
+  const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+  
+  // 1. Validate Zod Schema
+  const parseResult = CaseFile.safeParse(rawData);
+  if (!parseResult.success) {
+    console.error(" Schema Validation Failed:", parseResult.error.format());
+    return;
+  }
+  
+  const caseData = parseResult.data;
+  console.log(`\nChecking Case: "${caseData.title}"...`);
+
+  const factIds = new Set(caseData.facts.map((f) => f.id));
+  const charIds = new Set(caseData.characters.map((c) => c.id));
+  const errors: string[] = [];
+
+  // 2. Fact Integrity: Check if suspects reference non-existent facts
+  caseData.characters.forEach((char) => {
+    char.knows.forEach((fId) => {
+      if (!factIds.has(fId)) {
+        errors.push(`Character ${char.name} references non-existent fact ID: ${fId}`);
+      }
+    });
+
+    // 3. Trajectory Integrity: every character needs a non-empty day path
+    if (!char.trajectory.trim()) {
+      errors.push(`Character ${char.name} has empty trajectory`);
+    }
+  });
+
+  // 4. Killer Check
+  const killers = caseData.characters.filter((c) => c.isKiller);
+  if (killers.length !== 1) {
+    errors.push(`Expected exactly 1 killer, found ${killers.length}`);
+  } else if (killers[0].id !== caseData.solution.killerId) {
+    errors.push(`Killer mismatch: character flag is ${killers[0].id}, solution says ${caseData.solution.killerId}`);
+  }
+
+  // 5. Solution killerId must point at a real character
+  if (!charIds.has(caseData.solution.killerId)) {
+    errors.push(`Solution killerId references non-existent character: ${caseData.solution.killerId}`);
+  }
+
+  // Final Verdict
+  if (errors.length > 0) {
+    console.error("Logical Errors Found:");
+    errors.forEach((err) => console.error(`  - ${err}`));
+  } else {
+    console.log("Case file is valid, consistent, and logically sound!");
+  }
+}
+
+verifyCase('src/cases/manor.json');

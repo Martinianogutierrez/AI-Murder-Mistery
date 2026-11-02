@@ -1,0 +1,95 @@
+{
+  "id": "case-clock-01",
+  "title": "The Midnight Clock",
+  "setting": "Ravenswood Manor, Clock Tower Studio",
+  "context": "A mysterious death occurs at Ravenswood Manor, where the renowned horologist Elias Vance is found dead in his clock tower studio.",
+  "victim": {
+    "name": "Elias Vance",
+    "description": "Renowned horologist and antique collector"
+  },
+  "dateOfDeath": "2026-10-20",
+  "timeOfDeath": "23:45:00",
+  "method": "Cyanide poisoning via wine",
+  "facts": [
+    {
+      "id": "f01",
+      "text": "Elias Vance drank poisoned wine in his studio at 23:30:00.",
+      "date": "2026-10-20",
+      "time": "23:30:00",
+      "isClue": true
+    },
+    {
+      "id": "f02",
+      "text": "Butler Gerald delivered a wine tray to the clock tower at 23:15:00",
+      "date": "2026-10-20",
+      "time": "23:15:00",
+      "isClue": true
+    },
+    {
+      "id": "f03",
+      "text": "The wine was previously opened, but the wine was not consumed and the cork was placed back in the bottle.",
+      "date": "2026-10-20",
+      "time": "23:10:00",
+      "isClue": true
+    },
+    {
+      "id": "f04",
+      "text": "Scholar Clara was seen handling chemical vials in the manor pharmacy at 22:30:00.",
+      "date": "2026-10-20",
+      "time": "22:30:00",
+      "isClue": true
+    },
+    {
+      "id": "f05",
+      "text": "Valet Julian was seen wiping glass smudges off the tower railing at 23:40:00.",
+      "date": "2026-10-20",
+      "time": "23:40:00",
+      "isClue": false
+    },
+    {
+      "id": "f06",
+      "text": "Clara and Elias had a fight over academic stuff earlier in the evening.",
+      "date": "2026-10-20",
+      "time": "20:30:00",
+      "isClue": true
+    }
+  ],
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Gerald",
+      "role": "Butler",
+      "publicBio": "Loyal butler serving Ravenswood Manor for three decades.",
+      "persona": "Stiff, formal, speaks with precision and dry courtesy.",
+      "knows": ["f01", "f02", "f06"],
+      "trajectory": "Woke up at 06:30:00, prepared breakfast for the household at 07:30:00, and managed manor staff throughout the afternoon. At 21:00:00, set up the evening tea service in the kitchen. At 23:15:00, delivered a wine tray directly to Elias in the clock tower. After leaving the tray, went back downstairs to clean the kitchen until 23:50:00 before heading to sleep.",
+      "isKiller": false
+    },
+    {
+      "id": "c2",
+      "name": "Clara",
+      "role": "Scholar",
+      "publicBio": "Visiting researcher archiving ancient timepiece literature.",
+      "persona": "Nervous, overly polite, prone to over-explaining simple things.",
+      "knows": ["f04"],
+      "trajectory": "Woke up at 09:00:00 and spent the day reading manuscripts in the archives. At 19:30:00, joined the family for dinner. Feeling anxious about Elias discovering her academic fraud, quietly entered the manor pharmacy at 22:30:00, unlocked the storage box, and took a vial of cyanide. Slipped it into the wine decanter sitting on the kitchen prep table at 23:00:00, then retired to her bedchamber at 23:10:00 and remained there until alarm was raised at midnight.",
+      "isKiller": true
+    },
+    {
+      "id": "c3",
+      "name": "Julian",
+      "role": "Valet",
+      "publicBio": "Personal valet and errand runner for Elias Vance.",
+      "persona": "Defensive, quick-tempered, grumpy but colavorative.",
+      "knows": ["f04", "f05"],
+      "trajectory": "Woke up at 07:00:00, ran errands in town until 12:00:00, and spent the afternoon polishing silver. At 22:00:00, had a mild argument with Elias about missed wages. At 23:40:00, went up to the clock tower balcony to check on Elias, noticed wine smudges on the glass railing near the door, and wiped them clean with his handkerchief before going to his quarters at 23:55:00.",
+      "isKiller": false
+    }
+  ],
+  "solution": {
+    "killerId": "c2",
+    "killerName": "Clara",
+    "motive": "Preventing Elias from publishing evidence of her academic fraud.",
+    "explanation": "Clara obtained cyanide from the pharmacy at 22:30:00 and poisoned the decanter prior to Gerald serving it at 23:15:00."
+  }
+}
