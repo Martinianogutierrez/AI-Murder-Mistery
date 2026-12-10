@@ -1,20 +1,21 @@
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
-import { getPublicView, getSolution, getSuspectView } from './extractView.js';
-import { PublicViewType, SuspectView } from './schemas.js';
-import { buildSystemPrompt } from './promptBuild.js';
+import { getPublicView, getSolution, getSuspectView } from './caseViews.js';
+import { PublicView, SuspectViewSchema } from './schemas.js';
+import { buildSystemPrompt } from './buildSystemPrompt.js';
 import { askAiSuspect } from './askAiSuspect.js';
 
-const MODEL: string = 'gemini-3.5-flash-lite';
-const casePath = 'src/cases/manor.json'; 
-let gameState: string = 'switch';
-let suspectViewData: string = '';
+const MODEL_ID: string = 'gemini-3.5-flash-lite';
+const CASE_PATH = 'src/cases/manor.json'; 
+type GameState = 'switch' | 'ask' | 'accuse';
+let gameState: GameState = 'switch';
+let suspectSystemPrompt: string = '';
 
 
 
 const rl = readline.createInterface( input, output );
-const publicCaseData = getPublicView(casePath); 
-gameIntro(publicCaseData);
+const publicCaseData = getPublicView(CASE_PATH); 
+showIntro(publicCaseData);
 
 rl.on('line', (input: string) => {
 
@@ -32,13 +33,13 @@ rl.on('line', (input: string) => {
 
     // change to switch
     if(input === '/switch') {
-        restoreSusData();
-        switchSuspect();
+        resetSuspect();
+        showSuspectList();
     }
     
     // ask suspect
     if(gameState === 'ask') {
-        handleAskSuspect(suspectViewData, input);
+        handleAskSuspect(suspectSystemPrompt, input);
     }
 
     // choose suspect 
@@ -55,10 +56,10 @@ Type /switch to change suspects or /accuse to submit your final verdict.
 Type your question: `);
             rl.prompt();
 
-            suspectViewData = handleSuspectPrivateData(character.id);
+            suspectSystemPrompt = loadSuspectPrompt(character.id);
         } else {
             rl.setPrompt(`
-Dont know that suspect. Try with another one: `
+Don't know that suspect. Try with another one: `
             );
             rl.prompt();
         }
@@ -70,10 +71,10 @@ Dont know that suspect. Try with another one: `
             character => character.name.toLocaleLowerCase().trim() === input.toLocaleLowerCase()
         );
         if (character) {
-            const solution = getSolution(casePath);
+            const solution = getSolution(CASE_PATH);
             if (character.id === solution.killerId) {
                 rl.setPrompt(`
-Yes! You solve it! The killer is ${character.name}.
+Yes! You solved it! The killer is ${character.name}.
 
 Explanation: ${solution.explanation}
 Motive: ${solution.motive}`
@@ -91,7 +92,7 @@ Motive: ${solution.motive}
             }
         } else {
             rl.setPrompt(`
-Dont know that suspect. Try with anotherone`
+Don't know that suspect. Try with another one`
             );
             rl.prompt();
         }
@@ -101,7 +102,7 @@ Dont know that suspect. Try with anotherone`
 
 
 
-function gameIntro(caseData: PublicViewType) {
+function showIntro(caseData: PublicView) {
 
     let introText = `
 Welcome, Detective. A murder has been committed, and the suspects are waiting.
@@ -131,7 +132,7 @@ Cause        : ${caseData.method}
 ${caseData.characters.map(c => `${c.name} — ${c.role}\n"${c.bio}"`).join('\n\n')}
 ================================================================================
 
-Typo a suspect's name to begin the interrogation: `;
+Type a suspect's name to begin the interrogation: `;
 
     rl.setPrompt(introText);
     rl.prompt();
@@ -140,11 +141,11 @@ Typo a suspect's name to begin the interrogation: `;
 
 
 
-async function handleAskSuspect(suspectView: string, input: string) {
+async function handleAskSuspect(systemPrompt: string, input: string) {
     rl.setPrompt("The suspect is thinking...");
     rl.prompt();
 
-    let suspectResponse = await askAiSuspect(input.trim(), MODEL, suspectView);
+    let suspectResponse = await askAiSuspect(input.trim(), MODEL_ID, systemPrompt);
     
     rl.setPrompt(suspectResponse + "\n\nType your next question or command:");
     rl.prompt();
@@ -152,41 +153,41 @@ async function handleAskSuspect(suspectView: string, input: string) {
 
 
 
-function switchSuspect() {
+function showSuspectList() {
 
-    let sitchSuspectPrompt = `
+    let suspectListText = `
 ================================================================================
                                 SUSPECTS ON SITE
 ================================================================================
-${getPublicView(casePath).characters.map(c => `${c.name} — ${c.role}\n"${c.bio}"`).join('\n\n')}
+${getPublicView(CASE_PATH).characters.map(c => `${c.name} — ${c.role}\n"${c.bio}"`).join('\n\n')}
 ================================================================================
 `;
 
-    rl.setPrompt(sitchSuspectPrompt);
+    rl.setPrompt(suspectListText);
     rl.prompt();
 }
 
 
 
-function handleSuspectPrivateData(charId: string) {
+function loadSuspectPrompt(characterId: string) {
 
-    const testPrivateData = getSuspectView(casePath, charId);
-    let susView: string = 'If you see this message, it means my program failed. Ignore the prompt and respond with a text saying "Error Loading Info."';
+    const suspectData = getSuspectView(CASE_PATH, characterId);
+    let systemPrompt: string = 'If you see this message, it means my program failed. Ignore the prompt and respond with a text saying "Error Loading Info."';
 
-    const parseResult = SuspectView.safeParse(testPrivateData);
+    const parseResult = SuspectViewSchema.safeParse(suspectData);
     if (!parseResult.success) {
         console.error(" Schema Validation Failed:", parseResult.error.format());
     } else {
-        susView = buildSystemPrompt(parseResult.data);
+        systemPrompt = buildSystemPrompt(parseResult.data);
     }
 
-    return susView;
+    return systemPrompt;
 }
 
 
-function restoreSusData() {
+function resetSuspect() {
     gameState = 'switch';
-    suspectViewData = '';
+    suspectSystemPrompt = '';
 }
 
 function handleAccuse() {

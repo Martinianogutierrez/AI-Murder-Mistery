@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const Fact = z.object({
+export const FactSchema = z.object({
   id: z.string(),
   text: z.string(),
   date: z.iso.date(),
@@ -8,7 +8,7 @@ export const Fact = z.object({
   isClue: z.boolean().default(false),
 });
 
-export const Character = z.object({
+export const CharacterSchema = z.object({
   id: z.string(),
   name: z.string(),
   role: z.string(),
@@ -19,7 +19,7 @@ export const Character = z.object({
   isKiller: z.boolean(),
 });
 
-export const CaseFile = z.object({
+export const CaseFileSchema = z.object({
   id: z.string(),
   title: z.string(),
   context: z.string().max(1000),
@@ -28,8 +28,8 @@ export const CaseFile = z.object({
   timeOfDeath: z.iso.time(),
   dateOfDeath: z.iso.date(),
   method: z.string(),
-  facts: z.array(Fact),
-  characters: z.array(Character),
+  facts: z.array(FactSchema),
+  characters: z.array(CharacterSchema),
   solution: z.object({
     killerId: z.string(),
     motive: z.string(),
@@ -37,7 +37,7 @@ export const CaseFile = z.object({
   }),
 });
 
-export const PublicView = z.object({
+export const PublicViewSchema = z.object({
   title: z.string(),
   context: z.string().max(1000),
   setting: z.string(),
@@ -48,7 +48,7 @@ export const PublicView = z.object({
   characters: z.array(z.object({ name: z.string(), role: z.string(), bio: z.string(), id: z.string() })),
 });
 
-export const SuspectView = z.object({
+export const SuspectViewSchema = z.object({
   id: z.string(),
   name: z.string(),
   role: z.string(),
@@ -60,14 +60,14 @@ export const SuspectView = z.object({
   isKiller: z.boolean(),
 });
 
-export const Solution = z.object({
+export const SolutionSchema = z.object({
   killerId: z.string(),
   killerName: z.string(),
   motive: z.string(),
   explanation: z.string(),
 })
 
-export type CaseFileType = z.infer<typeof CaseFile>;
-export type PublicViewType = z.infer<typeof PublicView>;
-export type SuspectViewType = z.infer<typeof SuspectView>;
-export type SolutionType = z.infer<typeof Solution>;
+export type CaseFile = z.infer<typeof CaseFileSchema>;
+export type PublicView = z.infer<typeof PublicViewSchema>;
+export type SuspectView = z.infer<typeof SuspectViewSchema>;
+export type Solution = z.infer<typeof SolutionSchema>;

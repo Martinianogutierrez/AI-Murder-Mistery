@@ -1,13 +1,10 @@
 import { google, GoogleLanguageModelOptions } from '@ai-sdk/google';
 import { generateText } from 'ai';
-import { SuspectView } from './schemas.js';
-import { suspectView } from './extractView.js';
-import { buildSystemPrompt } from './promptBuild.js';
 
-export async function askAiSuspect(question: string, model: string, susView: string) {
+export async function askAiSuspect(question: string, modelId: string, systemPrompt: string) {
 
   const { text } = await generateText({
-    model: google(model),
+    model: google(modelId),
     providerOptions: {
       google: {
         thinkingConfig: {
@@ -22,7 +19,7 @@ export async function askAiSuspect(question: string, model: string, susView: str
         ],
       } satisfies GoogleLanguageModelOptions,
     },
-    system: susView,
+    system: systemPrompt,
     prompt: question,
   })
 

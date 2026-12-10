@@ -1,11 +1,11 @@
 import * as fs from 'fs';
-import { CaseFile } from './schemas.js';
+import { CaseFileSchema } from './schemas.js';
 
 function verifyCase(filePath: string) {
   const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
   
   // 1. Validate Zod Schema
-  const parseResult = CaseFile.safeParse(rawData);
+  const parseResult = CaseFileSchema.safeParse(rawData);
   if (!parseResult.success) {
     console.error(" Schema Validation Failed:", parseResult.error.format());
     return;
@@ -19,16 +19,16 @@ function verifyCase(filePath: string) {
   const errors: string[] = [];
 
   // 2. Fact Integrity: Check if suspects reference non-existent facts
-  caseData.characters.forEach((char) => {
-    char.knows.forEach((fId) => {
-      if (!factIds.has(fId)) {
-        errors.push(`Character ${char.name} references non-existent fact ID: ${fId}`);
+  caseData.characters.forEach((character) => {
+    character.knows.forEach((factId) => {
+      if (!factIds.has(factId)) {
+        errors.push(`Character ${character.name} references non-existent fact ID: ${factId}`);
       }
     });
 
     // 3. Trajectory Integrity: every character needs a non-empty day path
-    if (!char.trajectory.trim()) {
-      errors.push(`Character ${char.name} has empty trajectory`);
+    if (!character.trajectory.trim()) {
+      errors.push(`Character ${character.name} has empty trajectory`);
     }
   });
 

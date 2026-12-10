@@ -1,15 +1,14 @@
 {
-  "name": "ai-murder-mistery-steps1-3",
+  "name": "ai-murder-mystery",
   "version": "1.0.0",
   "private": true,
-  "description": "AI Murder Mystery project - steps 1 through 3",
+  "description": "Murder mystery game where the suspects are AI models",
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "hello": "node --env-file=.env --import=tsx src/hello.ts",
     "game": "node --env-file=.env --import=tsx src/game.ts",
-    "start": "node --env-file=.env dist/hello.js",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "verify": "node --import=tsx src/verifyCase.ts"
   },
   "engines": {
     "node": ">=20"

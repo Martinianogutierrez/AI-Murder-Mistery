@@ -1,14 +1,14 @@
 import * as fs from 'fs';
-import { CaseFile, PublicViewType, SolutionType, SuspectViewType } from './schemas.js'
+import { CaseFileSchema, PublicView, Solution, SuspectView } from './schemas.js'
 
-export function getPublicView(filePath: string): PublicViewType  {
+export function getPublicView(filePath: string): PublicView  {
     const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
     // Check zod schema validation
-    const parseResult = CaseFile.safeParse(rawData);
+    const parseResult = CaseFileSchema.safeParse(rawData);
     if (!parseResult.success) {
         console.error(" Schema Validation Failed:", parseResult.error.format());
-        return {} as PublicViewType;
+        return {} as PublicView;
     }
 
     const caseData = parseResult.data;
@@ -27,11 +27,11 @@ export function getPublicView(filePath: string): PublicViewType  {
     return publicData;
 }
 
-export function getSuspectView(filePath: string, charId: string) {
+export function getSuspectView(filePath: string, characterId: string) {
     const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
     
     // Check zod schema validation
-    const parseResult = CaseFile.safeParse(rawData);
+    const parseResult = CaseFileSchema.safeParse(rawData);
     if (!parseResult.success) {
         console.error(" Schema Validation Failed:", parseResult.error.format());
         return ;
@@ -39,9 +39,9 @@ export function getSuspectView(filePath: string, charId: string) {
 
     // Extract character data by id
     const caseData = parseResult.data;
-    const character = caseData.characters.find(c => c.id === charId);
+    const character = caseData.characters.find(c => c.id === characterId);
     if (!character) {
-        console.error(`Character with ID ${charId} not found.`);
+        console.error(`Character with ID ${characterId} not found.`);
         return;
     }
 
@@ -63,14 +63,14 @@ export function getSuspectView(filePath: string, charId: string) {
     return suspectData;
 }
 
-export function getSolution(filePath: string): SolutionType {
+export function getSolution(filePath: string): Solution {
     const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
     
     // Check zod schema validation
-    const parseResult = CaseFile.safeParse(rawData);
+    const parseResult = CaseFileSchema.safeParse(rawData);
     if (!parseResult.success) {
         console.error(" Schema Validation Failed:", parseResult.error.format());
-        return {} as SolutionType;
+        return {} as Solution;
     }
 
     const caseData = parseResult.data;
@@ -86,5 +86,3 @@ export function getSolution(filePath: string): SolutionType {
 
 }
 
-// let testPrivateData = suspectView('src/cases/manor.json', 'c1');
-// console.log(testPrivateData);
