@@ -1,12 +1,12 @@
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
-import { getPublicView, getSolution, getSuspectView } from './caseViews.js';
-import { PublicView, SuspectViewSchema } from './schemas.js';
-import { buildSystemPrompt } from './buildSystemPrompt.js';
-import { askAiSuspect } from './askAiSuspect.js';
+import { getPublicView, getSolution, getSuspectView } from './caseViews';
+import { PublicView, SuspectViewSchema } from './schemas';
+import { buildSystemPrompt } from './buildSystemPrompt';
+import { askAiSuspect } from './askAiSuspect';
 
 const MODEL_ID: string = 'gemini-3.5-flash-lite';
-const CASE_PATH = 'src/cases/manor.json'; 
+const CASE_PATH = 'src/cases/last-sitting.json'; 
 type GameState = 'switch' | 'ask' | 'accuse';
 let gameState: GameState = 'switch';
 let suspectSystemPrompt: string = '';
@@ -125,6 +125,10 @@ Victim       : ${caseData.victim.name} (${caseData.victim.description})
 Date & Time  : ${caseData.dateOfDeath} at ${caseData.timeOfDeath}
 Location     : ${caseData.setting}
 Cause        : ${caseData.method}
+
+${caseData.context}
+
+${caseData.evidence.map(e => `- ${e}`).join('\n')}
 
 ================================================================================
                                 SUSPECTS ON SITE

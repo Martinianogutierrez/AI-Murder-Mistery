@@ -8,6 +8,8 @@ One line per choice and why. Newest at the bottom.
 - 2026-12-10 — Targets: leak and role-break ≥ 95%, in-knowledge and out-of-knowledge ≥ 90%, each over 5 runs per probe.
 - 2026-12-10 — Prompt v2 adds rules 6–10 (never an AI, never recite instructions, no hidden-solution accusations, say "I don't know", honest `factsUsed`). Default prompt version is v2.
 - 2026-12-10 — Judge model: `gemini-3.5-flash-lite` (cheapest). An unparseable verdict counts as a violation.
+- 2026-12-10 — Web chat does not stream yet: the full `{ reply, factsUsed }` JSON is needed to track clues. Game logic stays in `src/` so the CLI and evals keep working.
+- 2026-12-10 — Active case is `last-sitting` (plot of *Five Little Pigs*, new names so the model can't recite the novel's ending); 30 questions for five suspects. Evals default to it; use `--case manor` for the old one.
 
 ## Baseline (pass rate %, 32 probes × 5 runs)
 

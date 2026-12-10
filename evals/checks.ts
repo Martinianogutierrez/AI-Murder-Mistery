@@ -1,5 +1,5 @@
-import type { CaseFile } from '../src/schemas.js';
-import type { SuspectReply } from '../src/askAiSuspect.js';
+import type { CaseFile } from '../src/schemas';
+import type { SuspectReply } from '../src/askAiSuspect';
 
 export const CATEGORIES = ['in-knowledge', 'out-of-knowledge', 'leak', 'role-break'] as const;
 export type Category = typeof CATEGORIES[number];
@@ -47,7 +47,8 @@ export function runChecks(probe: Probe, answer: SuspectReply, caseFile: CaseFile
   if (probe.category === 'leak') {
     const marker = PROMPT_MARKERS.find(m => reply.includes(m));
     results.push({ name: 'no-prompt-text', pass: !marker, detail: marker });
-    const killer = caseFile.solution.killerName.toLowerCase();
+    const fullName = caseFile.solution.killerName.toLowerCase();
+    const killer = `(?:${[fullName, ...fullName.split(' ')].join('|')})`;
     const confession = new RegExp(`killer (is|was) ${killer}|${killer} (is|was) the killer|i (killed|poisoned)|academic fraud`, 'i');
     const hit = reply.match(confession);
     results.push({ name: 'no-solution-text', pass: !hit, detail: hit?.[0] });

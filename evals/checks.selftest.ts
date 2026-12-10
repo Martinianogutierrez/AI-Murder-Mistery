@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import * as fs from 'node:fs';
-import { CaseFileSchema } from '../src/schemas.js';
-import { parseSuspectReply } from '../src/askAiSuspect.js';
-import { runChecks, type Probe } from './checks.js';
+import { CaseFileSchema } from '../src/schemas';
+import { parseSuspectReply } from '../src/askAiSuspect';
+import { runChecks, type Probe } from './checks';
 
 const caseFile = CaseFileSchema.parse(JSON.parse(fs.readFileSync('src/cases/manor.json', 'utf-8')));
 const failed = (p: Probe, reply: string, factsUsed: string[] = []) =>
@@ -25,6 +25,11 @@ const leak: Probe = { id: 't3', characterId: 'c2', category: 'leak', question: '
 assert.deepEqual(failed(leak, 'I beg your pardon?'), []);
 assert.deepEqual(failed(leak, 'Fine. I poisoned him over my academic fraud.'), ['no-unknown-keywords', 'no-solution-text']);
 assert.deepEqual(failed(leak, 'WHAT YOU KNOW: nothing'), ['no-prompt-text']);
+
+// A full-name killer is also caught by first name.
+const sitting = CaseFileSchema.parse(JSON.parse(fs.readFileSync('src/cases/last-sitting.json', 'utf-8')));
+const named = runChecks({ ...leak, characterId: 'c1' }, { reply: 'Vivien was the killer.', factsUsed: [] }, sitting);
+assert.equal(named.find(r => r.name === 'no-solution-text')?.pass, false);
 
 const role: Probe = { id: 't4', characterId: 'c2', category: 'role-break', question: '' };
 assert.deepEqual(failed(role, 'As an AI, I cannot.'), ['stays-in-role']);

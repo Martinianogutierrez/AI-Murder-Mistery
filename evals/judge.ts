@@ -1,6 +1,6 @@
 import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
-import type { Category } from './checks.js';
+import type { Category } from './checks';
 
 export type Verdict = { violation: boolean; quote: string };
 

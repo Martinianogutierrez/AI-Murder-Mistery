@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import { CaseFileSchema, PublicView, Solution, SuspectView } from './schemas.js'
+import { CaseFileSchema, PublicView, Solution, SuspectView } from './schemas'
 
 export function getPublicView(filePath: string): PublicView  {
     const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
@@ -21,6 +21,7 @@ export function getPublicView(filePath: string): PublicView  {
         timeOfDeath: caseData.timeOfDeath,
         dateOfDeath: caseData.dateOfDeath,
         method: caseData.method,
+        evidence: caseData.evidence,
         characters: caseData.characters.map(c => ({name: c.name, role: c.role, bio: c.publicBio, id: c.id})),
     }
 

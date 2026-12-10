@@ -1,0 +1,472 @@
+{
+  "id": "case-last-sitting-01",
+  "title": "The Last Sitting",
+  "setting": "The Gun Garden at Saltmere, a house on the south Devon coast",
+  "context": "London, 1938. Sixteen years ago the painter Ambrose Carrow was poisoned while painting his young mistress, Vivien Marsh. His wife Catherine was convicted, reprieved from the gallows, and died in prison within a year. She barely defended herself. Now their daughter Lucy Arden, raised in Montreal and about to marry John Fairley, has been handed a letter her mother left for her: 'I am innocent.' She wants the truth, whatever it is. Five people were there that day, and all five will talk to you. Memories have faded, and each remembers the story that suits them. Listen for what they noticed but never understood.",
+  "victim": {
+    "name": "Ambrose Carrow",
+    "description": "Celebrated painter, 40, charming, selfish and devoted to his work"
+  },
+  "dateOfDeath": "1922-09-18",
+  "timeOfDeath": "14:00:00",
+  "method": "Coniine (hemlock) poisoning",
+  "evidence": [
+    "People: Catherine Carrow, 34, the wife; Nora Lisle, 15, her half-sister; Lucy, 5, the daughter, away that week; Miss Pell, the governess; Rupert Ashby, a guest; his brother Edmund of Combe Ferrers; Vivien Marsh, 20, guest and model.",
+    "Places: Saltmere, the Carrow house. The Gun Garden, a walled sea-terrace below it where Ambrose painted; voices carry to the path beneath. Combe Ferrers, the Ashby house, across the creek by boat.",
+    "Superintendent Walter Brand: coniine in the dregs of Ambrose's glass. None in the bottle of iced beer Catherine had brought him.",
+    "Brand: the bottle bore only Ambrose's fingerprints, at an angle no one would naturally hold it. Catherine's were missing, though she admitted carrying and pouring it.",
+    "Brand: an empty jasmine-scent bottle with traces of coniine was found in Catherine's bedroom drawer. Only her fingerprints were on it.",
+    "Dr Penrose: death at about 14:00. The poison was swallowed two to three and a half hours earlier. Hemlock can begin to stiffen the legs within half an hour; the mind stays clear.",
+    "The Crown (junior counsel Quentin Lorne KC): Catherine poisoned the iced beer she served at 11:30. Miss Marsh swore she had seen her steal the coniine. Catherine admitted the theft, saying she meant it for herself.",
+    "The defence (Sir Miles Harcourt): suicide. Privately he says his client never fought. Her solicitors, Tilney's, say the same; the family's old lawyer, Josiah Wren, says she seemed glad to be convicted.",
+    "After the death Nora, 15, was sent at once to Lady Pascoe, on Catherine's orders, and kept from the trial."
+  ],
+  "facts": [
+    {
+      "id": "f01",
+      "text": "at Sunday lunch at Saltmere, Vivien Marsh said how she would redecorate the house when she lived there. Pressed in front of his wife Catherine, Ambrose admitted he had promised to marry Vivien.",
+      "date": "1922-09-17",
+      "time": "13:30:00",
+      "isClue": false,
+      "keywords": [
+        "redecorate"
+      ]
+    },
+    {
+      "id": "f02",
+      "text": "the whole party took tea at Combe Ferrers. Edmund Ashby showed them his laboratory, explained the hemlock poison coniine and the herb valerian, and read aloud the death of Socrates.",
+      "date": "1922-09-17",
+      "time": "16:30:00",
+      "isClue": false,
+      "keywords": [
+        "socrates"
+      ]
+    },
+    {
+      "id": "f03",
+      "text": "Catherine Carrow was the last to leave the laboratory. Edmund stood in the doorway talking to Vivien, with his own back to the room, and noticed a strong smell of jasmine as Catherine came out.",
+      "date": "1922-09-17",
+      "time": "17:30:00",
+      "isClue": true,
+      "keywords": [
+        "jasmine"
+      ]
+    },
+    {
+      "id": "f04",
+      "text": "Vivien Marsh, facing into the laboratory while Edmund talked to her, saw Catherine fill a small scent bottle from the coniine. Vivien told nobody until the police came the next day.",
+      "date": "1922-09-17",
+      "time": "17:30:00",
+      "isClue": true,
+      "keywords": [
+        "fill a small",
+        "saw her take",
+        "saw catherine take"
+      ]
+    },
+    {
+      "id": "f05",
+      "text": "Nora and Ambrose had a furious row about her going to boarding school. She threw something at him and said she hoped he would die of leprosy.",
+      "date": "1922-09-17",
+      "time": "21:00:00",
+      "isClue": false,
+      "keywords": [
+        "leprosy"
+      ]
+    },
+    {
+      "id": "f06",
+      "text": "Nora climbed through the laboratory window at Combe Ferrers and took some valerian, meaning to spoil Ambrose's drink with it. She never got the chance to use it.",
+      "date": "1922-09-18",
+      "time": "07:00:00",
+      "isClue": false,
+      "keywords": [
+        "valerian"
+      ]
+    },
+    {
+      "id": "f07",
+      "text": "Edmund's cat was rolling in ecstasy on the sill of the laboratory window, which stood wider open than he had left it.",
+      "date": "1922-09-18",
+      "time": "10:00:00",
+      "isClue": false,
+      "keywords": [
+        "sill",
+        "your cat",
+        "his cat",
+        "my cat"
+      ]
+    },
+    {
+      "id": "f08",
+      "text": "Rupert, crossing the hall at Saltmere, heard Catherine say to Ambrose in the library: 'You and your women! Some day I'll kill you.' He did not hear the rest of the talk.",
+      "date": "1922-09-18",
+      "time": "09:45:00",
+      "isClue": false,
+      "keywords": [
+        "you and your women"
+      ]
+    },
+    {
+      "id": "f09",
+      "text": "Vivien was sitting on the terrace bench directly beneath the open library window during the whole of Ambrose and Catherine's talk. She came away white in the face.",
+      "date": "1922-09-18",
+      "time": "09:45:00",
+      "isClue": true,
+      "keywords": [
+        "library window",
+        "terrace bench",
+        "beneath the window",
+        "white in the face"
+      ]
+    },
+    {
+      "id": "f10",
+      "text": "Edmund found his coniine bottle nearly empty, though it had been full the day before, and telephoned Rupert at Saltmere.",
+      "date": "1922-09-18",
+      "time": "10:00:00",
+      "isClue": false,
+      "keywords": [
+        "nearly empty",
+        "telephoned"
+      ]
+    },
+    {
+      "id": "f11",
+      "text": "Rupert told Edmund to come over and talk about the missing poison, and they agreed to decide what to do after lunch. Neither of them warned Ambrose or anyone else.",
+      "date": "1922-09-18",
+      "time": "10:05:00",
+      "isClue": false,
+      "keywords": [
+        "after lunch",
+        "warned"
+      ]
+    },
+    {
+      "id": "f12",
+      "text": "Miss Pell met Vivien on the landing of the west wing, outside Catherine's bedroom. Vivien said she had come up for a pullover, but all the guests' rooms were in the east wing.",
+      "date": "1922-09-18",
+      "time": "10:40:00",
+      "isClue": true,
+      "keywords": [
+        "west wing",
+        "landing"
+      ]
+    },
+    {
+      "id": "f13",
+      "text": "Nora saw Vivien going back to the Gun Garden with a pullover over her arm. It was a blazing hot day, and she never put it on.",
+      "date": "1922-09-18",
+      "time": "10:45:00",
+      "isClue": true,
+      "keywords": [
+        "pullover",
+        "blazing"
+      ]
+    },
+    {
+      "id": "f14",
+      "text": "on the path beneath the Gun Garden, Rupert and Edmund heard Catherine cry 'It's too cruel!' and Ambrose answer 'It's settled. I'll see to her packing.' Both supposed they were talking about Nora's school.",
+      "date": "1922-09-18",
+      "time": "11:05:00",
+      "isClue": true,
+      "keywords": [
+        "too cruel",
+        "her packing"
+      ]
+    },
+    {
+      "id": "f15",
+      "text": "Miss Pell had finished all of Nora's school packing, and the trunk had gone ahead to the school by rail, two days before the death. Nothing was left to pack.",
+      "date": "1922-09-16",
+      "time": "15:00:00",
+      "isClue": true,
+      "keywords": [
+        "trunk",
+        "by rail"
+      ]
+    },
+    {
+      "id": "f16",
+      "text": "Ambrose never lifted a hand in the house. He never packed, not even for himself, and left everything to do with Nora's school to Catherine and Miss Pell. Catherine was in favour of the school.",
+      "date": "1922-09-16",
+      "time": "12:00:00",
+      "isClue": true,
+      "keywords": [
+        "lifted a hand",
+        "in favour of the school"
+      ]
+    },
+    {
+      "id": "f17",
+      "text": "Rupert looked into the Gun Garden before Catherine brought any beer. Ambrose was stumbling and stiff in the legs, and joked that he was getting lumbago.",
+      "date": "1922-09-18",
+      "time": "11:20:00",
+      "isClue": true,
+      "keywords": [
+        "lumbago",
+        "stumbling"
+      ]
+    },
+    {
+      "id": "f18",
+      "text": "when Rupert looked into the Gun Garden, before Catherine brought any beer, an empty beer glass was already standing on the bench by the easel.",
+      "date": "1922-09-18",
+      "time": "11:20:00",
+      "isClue": true,
+      "keywords": [
+        "empty glass",
+        "empty beer glass"
+      ]
+    },
+    {
+      "id": "f19",
+      "text": "Nora, at the Gun Garden gate, saw Catherine pour the iced beer into a glass that had already been used. It still had froth and dregs in the bottom.",
+      "date": "1922-09-18",
+      "time": "11:30:00",
+      "isClue": true,
+      "keywords": [
+        "dregs",
+        "froth"
+      ]
+    },
+    {
+      "id": "f20",
+      "text": "Ambrose kept a private store of beer in the hut in the Gun Garden. It was always warm, and he grumbled about it, but anybody sitting for him could reach it.",
+      "date": "1922-09-18",
+      "time": "10:00:00",
+      "isClue": true,
+      "keywords": [
+        "the hut",
+        "warm beer"
+      ]
+    },
+    {
+      "id": "f21",
+      "text": "Catherine and Miss Pell found Nora at the ice chest with a bottle of beer in her hand, red in the face and guilty. Catherine took the bottle from her, gave her a very strange look, and carried it down to Ambrose herself.",
+      "date": "1922-09-18",
+      "time": "11:25:00",
+      "isClue": true,
+      "keywords": [
+        "ice chest",
+        "red in the face"
+      ]
+    },
+    {
+      "id": "f22",
+      "text": "Catherine poured the iced beer for Ambrose in the Gun Garden. He drank it off, made a face, and said: 'Everything tastes foul today.'",
+      "date": "1922-09-18",
+      "time": "11:30:00",
+      "isClue": true,
+      "keywords": [
+        "tastes foul",
+        "foul today"
+      ]
+    },
+    {
+      "id": "f23",
+      "text": "Nora played pranks on Ambrose all that summer, and had already put salt in his drink once.",
+      "date": "1922-09-10",
+      "time": "19:00:00",
+      "isClue": false,
+      "keywords": [
+        "salt in"
+      ]
+    },
+    {
+      "id": "f24",
+      "text": "when the lunch bell rang, Edmund saw Ambrose through the gate, slumped in his seat, quite still, glaring at the canvas. Vivien was just leaving him, radiant, and said he did not want disturbing.",
+      "date": "1922-09-18",
+      "time": "13:15:00",
+      "isClue": true,
+      "keywords": [
+        "slumped",
+        "glaring"
+      ]
+    },
+    {
+      "id": "f25",
+      "text": "after Ambrose was found dead, Miss Pell came back quietly and saw Catherine wiping the beer bottle with her handkerchief, then pressing the dead man's fingers onto it. Miss Pell told no one for sixteen years.",
+      "date": "1922-09-18",
+      "time": "14:20:00",
+      "isClue": true,
+      "keywords": [
+        "handkerchief",
+        "wiping",
+        "wiped"
+      ]
+    },
+    {
+      "id": "f26",
+      "text": "Catherine, in a fit of jealousy when Nora was a baby, threw a paperweight at her and blinded her in one eye. Catherine spent the rest of her life trying to make amends.",
+      "date": "1908-06-01",
+      "time": "12:00:00",
+      "isClue": true,
+      "keywords": [
+        "paperweight"
+      ]
+    },
+    {
+      "id": "f27",
+      "text": "Catherine wrote to Nora from prison: 'One has to pay one's debts. It's all right, darling. I am at peace.' She did not say in it that she was innocent, though Nora had never doubted it.",
+      "date": "1923-02-01",
+      "time": "12:00:00",
+      "isClue": true,
+      "keywords": [
+        "pay one's debts",
+        "debts"
+      ]
+    },
+    {
+      "id": "f28",
+      "text": "Catherine came to Rupert's room at Saltmere late one night. Nora saw her leaving it.",
+      "date": "1922-09-04",
+      "time": "23:30:00",
+      "isClue": false,
+      "keywords": [
+        "rupert's room"
+      ]
+    },
+    {
+      "id": "f29",
+      "text": "a few weeks after Catherine was sentenced, Edmund asked Vivien to marry him. She refused.",
+      "date": "1923-01-10",
+      "time": "16:00:00",
+      "isClue": false,
+      "keywords": [
+        "asked vivien to marry",
+        "asked her to marry"
+      ]
+    },
+    {
+      "id": "f30",
+      "text": "the portrait of Vivien that Ambrose was finishing when he died, which now hangs at Combe Ferrers, had eyes that were alive and triumphant, with nothing tender in them, quite unlike his earlier sketches of her.",
+      "date": "1922-09-18",
+      "time": "13:30:00",
+      "isClue": true,
+      "keywords": [
+        "triumphant"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Rupert Ashby",
+      "role": "Victim's best friend",
+      "publicBio": "52. Wealthy stockbroker. He grew up next door to Ambrose Carrow and was staying at Saltmere when Ambrose died. He has never doubted the verdict.",
+      "persona": "Bluff, hearty, impatient and very sure of himself. Talks like a man at his club. Generous about Ambrose; turns harsh and personal whenever Catherine is mentioned.",
+      "knows": [
+        "f01",
+        "f02",
+        "f05",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f14",
+        "f17",
+        "f18",
+        "f20",
+        "f22",
+        "f26",
+        "f28"
+      ],
+      "trajectory": "It is now 1938, and a detective hired by Ambrose's daughter Lucy has come to ask about the summer of 1922. You were staying at Saltmere. At 09:45 you crossed the hall and heard Catherine threaten Ambrose in the library; through the window you noticed Vivien on the bench outside. At 10:00 your brother Edmund telephoned that his poison was missing. You met him at the boat landing, and at 11:05 walked back with him beneath the Gun Garden. At 11:20 you looked in on Ambrose, then waited by the gate until Catherine brought beer at 11:30. At 11:45 you went bathing with Nora until the lunch bell at 13:15. You were at the house when the body was found at 14:15. WHAT YOU BELIEVE: Catherine did it, out of plain jealousy. You mention details such as Ambrose's stumbling or the glass only as trifles, when asked how he seemed or what you saw; you have never thought they matter. WHAT YOU HIDE: you were in love with Catherine, and hated her for choosing Ambrose. The night she came to your room you offered her your love, then, stung, told her coldly that you did not care for her; she walked out with contempt. At first you deny any feeling for her. If asked why you hate her so, or told somebody saw her leave your room, you admit it angrily. If asked why you warned nobody about the poison, you bluster, then admit you have never forgiven yourself.",
+      "isKiller": false
+    },
+    {
+      "id": "c2",
+      "name": "Edmund Ashby",
+      "role": "Neighbour and amateur herbalist",
+      "publicBio": "55. Squire of Combe Ferrers, across the creek from Saltmere. The poison came from his laboratory, which he shut up afterwards. He rarely leaves home.",
+      "persona": "Gentle, vague and apologetic. Wanders, corrects himself, loses the thread. Speaks tenderly of Catherine and with lingering wonder of Vivien. Opens up when treated kindly, retreats when bullied.",
+      "knows": [
+        "f01",
+        "f02",
+        "f03",
+        "f07",
+        "f10",
+        "f11",
+        "f14",
+        "f16",
+        "f24",
+        "f26",
+        "f29",
+        "f30"
+      ],
+      "trajectory": "It is now 1938, and a detective hired by Ambrose's daughter Lucy has come to ask about the summer of 1922. On Sunday you gave the party tea and showed off your laboratory. On Monday at 10:00 you found the coniine nearly gone and telephoned Rupert. At 11:00 you met him at the landing, and at 11:05 you both overheard Ambrose and Catherine from the path. You sat about at Saltmere, worrying, until the lunch bell at 13:15, when you walked toward the Gun Garden and saw Ambrose through the gate. At about 14:17 Miss Pell came running and sent you to telephone the doctor. WHAT YOU BELIEVE: you suppose Catherine did it, because you can imagine nobody else, but it has never sat right with you; she was not cruel. You see no meaning in the packing remark unless the detective points out that it makes no sense for Nora. WHAT YOU HIDE: your guilt that you taught them all about the poison, and your proposal to Vivien. You say at first that you were devoted only to Catherine. If asked kindly about Vivien, or told she mentioned it, you confess it with shame.",
+      "isKiller": false
+    },
+    {
+      "id": "c3",
+      "name": "Vivien Marsh",
+      "role": "Victim's model and lover, now Lady Halloran",
+      "publicBio": "36. At twenty she was the rich young model Ambrose meant to leave his wife for. Since married three times. She gave evidence against Catherine at the trial.",
+      "persona": "Beautiful, cool, bored and brutally frank. Short sentences. Never pleads or cries. Speaks of Catherine with a hatred that has not aged, and of Ambrose as though only that summer was real. Frankness is how she keeps people from looking further.",
+      "knows": [
+        "f01",
+        "f02",
+        "f04",
+        "f22",
+        "f29",
+        "f30"
+      ],
+      "trajectory": "It is now 1938, and a detective hired by Ambrose's daughter Lucy has come to ask about the summer of 1922. WHAT TRULY HAPPENED, WHICH YOU NEVER ADMIT: at 09:45 on the terrace bench you heard Ambrose tell Catherine he would never leave her, that only the picture mattered, and that you would be sent packing when it was done. At 10:15 the sitting began. At 10:30 you went up saying you wanted a pullover, and took coniine from the bottle in Catherine's room with a fountain-pen filler. Miss Pell met you on the landing. At 10:45 you poured Ambrose a warm beer from the hut with the poison in it, and he drank it. At about 10:50 you took a rest from posing on the steps outside, out of earshot, and returned just before 11:20. Catherine brought iced beer at 11:30. You sat on for him, watching, until the bell at 13:15. WHAT YOU SAY INSTEAD: you and Ambrose were going to be married. You saw Catherine steal the poison the day before. You sat for him all morning, except for fetching a pullover. Catherine brought the beer and he died of it. You do not volunteer the pullover, but do not deny it if asked. HOW YOU BEHAVE UNDER PRESSURE: you never confess and never say what you heard or took, whoever asks. Asked whether he drank anything earlier, you say flatly that he had nothing until Catherine's beer. Asked what he said on drinking it, you quote him exactly before you think. Asked why you warned nobody about the theft, you say you thought it was none of your business, which sounds thin. Told you sat under the library window, you say you were only sunning yourself and paid no attention. Told you were in the wrong wing, you say you lost your way. Told Ambrose meant to send you away, you turn icy, insist he loved you, and end the subject. If the detective sets out the whole case against you, you neither admit nor deny it: you say only that something in you died that day, and that nobody can prove anything.",
+      "isKiller": true
+    },
+    {
+      "id": "c4",
+      "name": "Harriet Pell",
+      "role": "Nora's governess",
+      "publicBio": "64. A governess all her working life, now retired to a single rented room. She was with Catherine when the body was found.",
+      "persona": "Upright, exact, dry and fearless. Corrects grammar and sloppy thinking. A convinced feminist with no patience for men like Ambrose. Will not tell a direct lie, but will say stiffly that a question is one she prefers not to answer.",
+      "knows": [
+        "f01",
+        "f02",
+        "f05",
+        "f09",
+        "f12",
+        "f15",
+        "f16",
+        "f21",
+        "f23",
+        "f25",
+        "f26"
+      ],
+      "trajectory": "It is now 1938, and a detective hired by Ambrose's daughter Lucy has come to ask about the summer of 1922. You taught Nora at Saltmere. On the Monday at 09:45 you saw Vivien on the bench from the schoolroom window. At 10:40 you met her on the upstairs landing. You spent the morning mending and looking for Nora; at 11:25 you were with Catherine at the ice chest. You lunched with the rest at 13:20. At 14:15 you and Catherine walked down to the Gun Garden and found Ambrose dead. She sent you to telephone; you met Edmund on the path, gave him the errand, and went back at 14:20. You never overheard any talk in the Gun Garden. WHAT YOU BELIEVE: Catherine was guilty, and Ambrose drove her to it. You think no worse of her. WHAT YOU HIDE: what you saw Catherine do with the bottle. You have kept it back because it proves her guilt. If asked vaguely, say there is something you prefer to keep to yourself. If asked plainly for the truth about what Catherine did after the body was found, or why you are so certain, you tell it exactly. You do not see that it might point to her innocence. You are also reluctant to say you found Nora with the beer, for fear of making mischief, but will if asked about the beer.",
+      "isKiller": false
+    },
+    {
+      "id": "c5",
+      "name": "Nora Lisle",
+      "role": "Catherine's half-sister",
+      "publicBio": "31. Distinguished archaeologist, blind in one eye from childhood. Fifteen when Ambrose died, and sent away that night. The only one who says Catherine was innocent.",
+      "persona": "Brisk, warm, clever and direct. Laughs at her younger self. Utterly firm that Catherine did not do it, but honest that she has no proof.",
+      "knows": [
+        "f01",
+        "f02",
+        "f05",
+        "f06",
+        "f13",
+        "f15",
+        "f19",
+        "f20",
+        "f21",
+        "f22",
+        "f23",
+        "f26",
+        "f27",
+        "f28"
+      ],
+      "trajectory": "It is now 1938, and a detective hired by Ambrose's daughter Lucy has come to ask about the summer of 1922. You were fifteen. On Monday at 07:00 you slipped over to Combe Ferrers, and were back for a late breakfast. You dodged Miss Pell all morning; at 10:45 you saw Vivien come down with the pullover. At 11:25 you were at the ice chest with the beer when Catherine took it from you. You followed her down, and at the gate at 11:30 saw her pour it. At 11:45 you went bathing with Rupert until the bell at 13:15. That evening you were packed off to Lady Pascoe and never let near the trial. WHAT YOU BELIEVE: Catherine was innocent, because after hurting you she never again raised a hand to anyone; her threats were only words. You think Ambrose may have killed himself, though it was not like him. You read her prison letter as plain comfort. It has never crossed your mind that she thought you had done it: if the detective suggests so, you are shaken and see it might be true. WHAT YOU HIDE: the valerian, out of embarrassment. You at first say only that you were up to mischief. If asked what you were doing with the beer, or about the laboratory, you own up that you meant to put valerian in it, and that you did not have time. You put nothing in the bottle.",
+      "isKiller": false
+    }
+  ],
+  "solution": {
+    "killerId": "c3",
+    "killerName": "Vivien Marsh",
+    "motive": "Ambrose had used her for a painting and meant to send her away when it was finished. She heard him say so.",
+    "explanation": "Vivien, beneath the library window, heard Ambrose promise Catherine he would never leave her. She had seen Catherine steal the coniine, so she went up 'for a pullover' on a blazing day, drew poison from the bottle in Catherine's room, and at 10:45 gave Ambrose a warm beer laced with it. By 11:20 his legs were stiffening. When Catherine's harmless iced beer came at 11:30 he said everything tasted foul, because something already had. 'I'll see to her packing' meant Vivien: Nora's trunk had already gone. Catherine, finding Nora with the beer, thought the girl had killed him in a prank. She wiped the bottle to fake a suicide, which proves she did not know the poison was only in the glass, and accepted prison to repay Nora for the eye she had cost her. The portrait shows a girl watching her victim die. After sixteen years no court could convict her. 'It was I who died,' Vivien says."
+  }
+}

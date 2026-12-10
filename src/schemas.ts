@@ -30,6 +30,7 @@ export const CaseFileSchema = z.object({
   timeOfDeath: z.iso.time(),
   dateOfDeath: z.iso.date(),
   method: z.string(),
+  evidence: z.array(z.string()).default([]),
   facts: z.array(FactSchema),
   characters: z.array(CharacterSchema),
   solution: z.object({
@@ -48,6 +49,7 @@ export const PublicViewSchema = z.object({
   timeOfDeath: z.iso.time(),
   dateOfDeath: z.iso.date(),
   method: z.string(),
+  evidence: z.array(z.string()).default([]),
   characters: z.array(z.object({ name: z.string(), role: z.string(), bio: z.string(), id: z.string() })),
 });
 

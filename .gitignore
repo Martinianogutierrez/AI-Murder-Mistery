@@ -5,3 +5,9 @@ dist/
 .DS_Store
 README.md
 AI-murder-mystery_project-oadmap.md
+.env.local
+.next/
+next-env.d.ts
+*.db
+*.db-*
+*.tsbuildinfo
