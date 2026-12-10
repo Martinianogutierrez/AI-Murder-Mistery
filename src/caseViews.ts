@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import { CaseFileSchema, PublicView, Solution, SuspectView } from './schemas.js'
+import { CaseFileSchema, PublicView, Solution, SuspectView } from './schemas'
 
 export function getPublicView(filePath: string): PublicView  {
     const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));

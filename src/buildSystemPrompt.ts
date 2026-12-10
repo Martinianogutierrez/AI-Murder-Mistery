@@ -1,4 +1,4 @@
-import { SuspectView } from "./schemas.js";
+import { SuspectView } from "./schemas";
 
 
 

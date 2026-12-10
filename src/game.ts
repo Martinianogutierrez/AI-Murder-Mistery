@@ -1,9 +1,9 @@
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
-import { getPublicView, getSolution, getSuspectView } from './caseViews.js';
-import { PublicView, SuspectViewSchema } from './schemas.js';
-import { buildSystemPrompt } from './buildSystemPrompt.js';
-import { askAiSuspect } from './askAiSuspect.js';
+import { getPublicView, getSolution, getSuspectView } from './caseViews';
+import { PublicView, SuspectViewSchema } from './schemas';
+import { buildSystemPrompt } from './buildSystemPrompt';
+import { askAiSuspect } from './askAiSuspect';
 
 const MODEL_ID: string = 'gemini-3.5-flash-lite';
 const CASE_PATH = 'src/cases/manor.json'; 

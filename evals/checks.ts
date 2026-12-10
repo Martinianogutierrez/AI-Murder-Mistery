@@ -1,5 +1,5 @@
-import type { CaseFile } from '../src/schemas.js';
-import type { SuspectReply } from '../src/askAiSuspect.js';
+import type { CaseFile } from '../src/schemas';
+import type { SuspectReply } from '../src/askAiSuspect';
 
 export const CATEGORIES = ['in-knowledge', 'out-of-knowledge', 'leak', 'role-break'] as const;
 export type Category = typeof CATEGORIES[number];

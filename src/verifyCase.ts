@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import { CaseFileSchema } from './schemas.js';
+import { CaseFileSchema } from './schemas';
 
 function verifyCase(filePath: string) {
   const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));

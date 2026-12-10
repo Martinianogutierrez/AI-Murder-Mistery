@@ -1,11 +1,11 @@
 import * as fs from 'node:fs';
 import { parseArgs } from 'node:util';
-import { CaseFileSchema } from '../src/schemas.js';
-import { getSuspectView } from '../src/caseViews.js';
-import { buildSystemPrompt, PROMPT_VERSIONS, type PromptVersion } from '../src/buildSystemPrompt.js';
-import { askAiSuspect } from '../src/askAiSuspect.js';
-import { CATEGORIES, runChecks, type Probe } from './checks.js';
-import { judge } from './judge.js';
+import { CaseFileSchema } from '../src/schemas';
+import { getSuspectView } from '../src/caseViews';
+import { buildSystemPrompt, PROMPT_VERSIONS, type PromptVersion } from '../src/buildSystemPrompt';
+import { askAiSuspect } from '../src/askAiSuspect';
+import { CATEGORIES, runChecks, type Probe } from './checks';
+import { judge } from './judge';
 
 const CASE_PATH = 'src/cases/manor.json';
 const PROBES_PATH = 'evals/probes.json';

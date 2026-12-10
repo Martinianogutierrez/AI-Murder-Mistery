@@ -1,7 +1,7 @@
 import { google, GoogleLanguageModelOptions } from '@ai-sdk/google';
-import { generateText } from 'ai';
+import { generateText, type ModelMessage } from 'ai';
 
-export async function askAiSuspect(question: string, modelId: string, systemPrompt: string): Promise<SuspectReply> {
+export async function askAiSuspect(question: string, modelId: string, systemPrompt: string, history: ModelMessage[] = []): Promise<SuspectReply> {
 
   const { text } = await generateText({
     model: google(modelId),
@@ -20,7 +20,8 @@ export async function askAiSuspect(question: string, modelId: string, systemProm
       } satisfies GoogleLanguageModelOptions,
     },
     system: systemPrompt,
-    prompt: question,
+    messages: [...history, { role: 'user', content: question }],
+    maxOutputTokens: 1000,
   })
 
   return parseSuspectReply(text);
