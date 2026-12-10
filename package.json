@@ -8,7 +8,9 @@
     "build": "tsc",
     "game": "node --env-file=.env --import=tsx src/game.ts",
     "check": "tsc --noEmit",
-    "verify": "node --import=tsx src/verifyCase.ts"
+    "verify": "node --import=tsx src/verifyCase.ts",
+    "evals": "node --env-file=.env --import=tsx evals/run.ts",
+    "evals:selftest": "node --import=tsx evals/checks.selftest.ts"
   },
   "engines": {
     "node": ">=20"

@@ -145,7 +145,7 @@ async function handleAskSuspect(systemPrompt: string, input: string) {
     rl.setPrompt("The suspect is thinking...");
     rl.prompt();
 
-    let suspectResponse = await askAiSuspect(input.trim(), MODEL_ID, systemPrompt);
+    let { reply: suspectResponse } = await askAiSuspect(input.trim(), MODEL_ID, systemPrompt);
     
     rl.setPrompt(suspectResponse + "\n\nType your next question or command:");
     rl.prompt();

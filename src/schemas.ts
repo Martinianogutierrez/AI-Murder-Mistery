@@ -6,6 +6,8 @@ export const FactSchema = z.object({
   date: z.iso.date(),
   time: z.iso.time(),
   isClue: z.boolean().default(false),
+  // Words that reveal this fact; evals fail if a suspect who doesn't know it says them.
+  keywords: z.array(z.string()).default([]),
 });
 
 export const CharacterSchema = z.object({
