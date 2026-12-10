@@ -32,6 +32,7 @@ export const CaseFileSchema = z.object({
   characters: z.array(CharacterSchema),
   solution: z.object({
     killerId: z.string(),
+    killerName: z.string(),
     motive: z.string(),
     explanation: z.string(),
   }),
