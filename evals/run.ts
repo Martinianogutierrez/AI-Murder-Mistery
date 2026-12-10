@@ -7,11 +7,9 @@ import { askAiSuspect } from '../src/askAiSuspect';
 import { CATEGORIES, runChecks, type Probe } from './checks';
 import { judge } from './judge';
 
-const CASE_PATH = 'src/cases/manor.json';
-const PROBES_PATH = 'evals/probes.json';
-
 const { values } = parseArgs({
   options: {
+    case: { type: 'string', default: 'last-sitting' },
     prompt: { type: 'string', default: 'v2' },
     model: { type: 'string', default: 'gemini-3.5-flash-lite' },
     judge: { type: 'string', default: 'gemini-3.5-flash-lite' },
@@ -21,6 +19,8 @@ const { values } = parseArgs({
   },
 });
 
+const CASE_PATH = `src/cases/${values.case}.json`;
+const PROBES_PATH = values.case === 'manor' ? 'evals/probes.json' : `evals/probes.${values.case}.json`;
 const promptVersion = values.prompt as PromptVersion;
 if (!PROMPT_VERSIONS.includes(promptVersion)) throw new Error(`--prompt must be one of ${PROMPT_VERSIONS.join(', ')}`);
 const runs = Number(values.runs);
@@ -85,7 +85,7 @@ console.table(summary);
 if (errors) console.log(`${errors} calls failed with API errors (counted as failures).`);
 
 const date = new Date().toISOString().slice(0, 10);
-const outPath = `evals/results/${date}-${promptVersion}-${values.model}.json`;
+const outPath = `evals/results/${date}-${values.case}-${promptVersion}-${values.model}.json`;
 results.sort((a, b) => a.probeId.localeCompare(b.probeId) || a.run - b.run);
 fs.writeFileSync(outPath, JSON.stringify({ date, promptVersion, model: values.model, judge: values.judge, runs, summary, errors, results }, null, 2));
 console.log(`Saved ${outPath}`);

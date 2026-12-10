@@ -66,6 +66,12 @@ export default function GamePage() {
         Victim: {view.victim.name} ({view.victim.description}). Died {view.dateOfDeath} at {view.timeOfDeath},{' '}
         {view.setting}. Cause: {view.method}.
       </p>
+      {view.evidence.length > 0 && (
+        <section>
+          <h2>Case file</h2>
+          <ul>{view.evidence.map((item) => <li key={item}>{item}</li>)}</ul>
+        </section>
+      )}
       <p>Questions: {game.questionsUsed}/{game.maxQuestions}</p>
 
       {solution && (

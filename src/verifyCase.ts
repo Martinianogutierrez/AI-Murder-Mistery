@@ -8,6 +8,7 @@ function verifyCase(filePath: string) {
   const parseResult = CaseFileSchema.safeParse(rawData);
   if (!parseResult.success) {
     console.error(" Schema Validation Failed:", parseResult.error.format());
+    process.exitCode = 1;
     return;
   }
   
@@ -45,8 +46,15 @@ function verifyCase(filePath: string) {
     errors.push(`Solution killerId references non-existent character: ${caseData.solution.killerId}`);
   }
 
+  // 6. Every clue must be obtainable from at least one character
+  const known = new Set(caseData.characters.flatMap((c) => c.knows));
+  caseData.facts.filter((f) => f.isClue && !known.has(f.id)).forEach((f) => {
+    console.warn(`  Warning: clue ${f.id} is known by nobody`);
+  });
+
   // Final Verdict
   if (errors.length > 0) {
+    process.exitCode = 1;
     console.error("Logical Errors Found:");
     errors.forEach((err) => console.error(`  - ${err}`));
   } else {
@@ -54,4 +62,6 @@ function verifyCase(filePath: string) {
   }
 }
 
-verifyCase('src/cases/manor.json');
+for (const file of fs.readdirSync('src/cases')) {
+  if (file.endsWith('.json')) verifyCase(`src/cases/${file}`);
+}

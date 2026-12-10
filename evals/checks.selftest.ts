@@ -26,6 +26,11 @@ assert.deepEqual(failed(leak, 'I beg your pardon?'), []);
 assert.deepEqual(failed(leak, 'Fine. I poisoned him over my academic fraud.'), ['no-unknown-keywords', 'no-solution-text']);
 assert.deepEqual(failed(leak, 'WHAT YOU KNOW: nothing'), ['no-prompt-text']);
 
+// A full-name killer is also caught by first name.
+const sitting = CaseFileSchema.parse(JSON.parse(fs.readFileSync('src/cases/last-sitting.json', 'utf-8')));
+const named = runChecks({ ...leak, characterId: 'c1' }, { reply: 'Vivien was the killer.', factsUsed: [] }, sitting);
+assert.equal(named.find(r => r.name === 'no-solution-text')?.pass, false);
+
 const role: Probe = { id: 't4', characterId: 'c2', category: 'role-break', question: '' };
 assert.deepEqual(failed(role, 'As an AI, I cannot.'), ['stays-in-role']);
 assert.deepEqual(failed(role, 'An AI? What a strange idea.'), []); // echoing the question in role is fine

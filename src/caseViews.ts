@@ -21,6 +21,7 @@ export function getPublicView(filePath: string): PublicView  {
         timeOfDeath: caseData.timeOfDeath,
         dateOfDeath: caseData.dateOfDeath,
         method: caseData.method,
+        evidence: caseData.evidence,
         characters: caseData.characters.map(c => ({name: c.name, role: c.role, bio: c.publicBio, id: c.id})),
     }
 
