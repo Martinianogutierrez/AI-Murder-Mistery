@@ -14,6 +14,8 @@
     "dev": "next dev",
     "start": "next start",
     "db:push": "drizzle-kit push",
+    "images": "node --env-file=.env --import=tsx scripts/generate-images.ts",
+    "test:stream": "node --import=tsx tests/partialReply.selftest.ts",
     "test:api": "node --import=tsx tests/api.smoke.ts"
   },
   "engines": {
@@ -32,6 +34,7 @@
     "@libsql/client": "^0.18.0",
     "ai": "^7.0.148",
     "drizzle-orm": "^0.45.4",
+    "motion": "^15.0.2",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -43,10 +43,20 @@ const chat = await call('/chat', question);
 const chatText = await chat.text();
 assert.equal(chat.status, 200, chatText);
 assert.doesNotMatch(chatText, SECRET);
+const events = chatText.trim().split('\n').map((line) => JSON.parse(line));
+const done = events.at(-1);
+assert.equal(done.done, true, chatText);
+assert.ok(done.reply.startsWith(events.filter((e) => e.delta).map((e) => e.delta).join('')));
 const before = await (await call('')).text();
 assert.doesNotMatch(before, SECRET);
 assert.equal(JSON.parse(before).messages.length, 2);
 assert.equal(JSON.parse(before).questionsUsed, 1);
+
+// case file seen flag
+assert.equal(JSON.parse(before).caseFileSeen, false);
+assert.equal((await call('/seen', {}, other.cookie)).status, 404);
+assert.equal((await call('/seen', {})).status, 200);
+assert.equal((await (await call('')).json()).caseFileSeen, true);
 
 // accuse twice at once: exactly one wins, then everything is locked
 const both = await Promise.all([call('/accuse', question), call('/accuse', question)]);
@@ -55,5 +65,6 @@ assert.equal((await call('/chat', question)).status, 409);
 const after = await (await call('')).json();
 assert.ok(['won', 'lost'].includes(after.status));
 assert.ok(after.solution.killerName);
+assert.equal(after.accusedId, question.characterId);
 
 console.log('API smoke test passed');
