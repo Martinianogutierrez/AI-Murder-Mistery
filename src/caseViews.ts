@@ -1,18 +1,22 @@
 import * as fs from 'fs';
-import { CaseFileSchema, PublicView, Solution, SuspectView } from './schemas'
+import { CaseFile, CaseFileSchema, CaseTextSchema, PublicView, Solution, SuspectView } from './schemas'
+
+// The case with every player-facing text in Spanish. Never feed it to the AI: prompts stay in English.
+export function loadSpanishCase(filePath: string): CaseFile {
+    const caseData = CaseFileSchema.parse(JSON.parse(fs.readFileSync(filePath, 'utf-8')));
+    const es = CaseTextSchema.parse(JSON.parse(fs.readFileSync(filePath.replace('src/cases/', 'src/cases/es/'), 'utf-8')));
+    return {
+        ...caseData,
+        ...es,
+        facts: caseData.facts.map(f => ({ ...f, text: es.facts[f.id] ?? f.text })),
+        characters: caseData.characters.map(c => ({ ...c, ...es.characters[c.id] })),
+        solution: { ...caseData.solution, ...es.solution },
+    };
+}
 
 export function getPublicView(filePath: string): PublicView  {
-    const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    const caseData = loadSpanishCase(filePath);
 
-    // Check zod schema validation
-    const parseResult = CaseFileSchema.safeParse(rawData);
-    if (!parseResult.success) {
-        console.error(" Schema Validation Failed:", parseResult.error.format());
-        return {} as PublicView;
-    }
-
-    const caseData = parseResult.data;
-    
     const publicData = {
         title: caseData.title,
         context: caseData.context,
@@ -65,16 +69,7 @@ export function getSuspectView(filePath: string, characterId: string) {
 }
 
 export function getSolution(filePath: string): Solution {
-    const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-    
-    // Check zod schema validation
-    const parseResult = CaseFileSchema.safeParse(rawData);
-    if (!parseResult.success) {
-        console.error(" Schema Validation Failed:", parseResult.error.format());
-        return {} as Solution;
-    }
-
-    const caseData = parseResult.data;
+    const caseData = loadSpanishCase(filePath);
 
     const solution = {
         killerId: caseData.solution.killerId,

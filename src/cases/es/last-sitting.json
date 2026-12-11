@@ -1,0 +1,50 @@
+{
+  "title": "La última pose",
+  "setting": "El Jardín de los Cañones de Saltmere, una casa en la costa sur de Devon",
+  "context": "Londres, 1938. Hace dieciséis años, el pintor Ambrose Carrow fue envenenado mientras retrataba a su joven amante, Vivien Marsh. Su esposa Catherine fue condenada, se libró de la horca y murió en prisión antes de un año. Apenas se defendió. Ahora su hija Lucy Arden, criada en Montreal y a punto de casarse con John Fairley, ha recibido una carta que su madre le dejó: «Soy inocente». Quiere la verdad, sea cual sea. Cinco personas estaban allí aquel día, y las cinco hablarán contigo. Los recuerdos se han desvaído, y cada cual recuerda la historia que le conviene. Presta atención a lo que notaron sin llegar a entenderlo.",
+  "victim": { "name": "Ambrose Carrow", "description": "Pintor célebre, 40 años, encantador, egoísta y entregado a su obra" },
+  "method": "Envenenamiento por coniína (cicuta)",
+  "evidence": [
+    "Personas: Catherine Carrow, 34 años, la esposa; Nora Lisle, 15, su media hermana; Lucy, 5, la hija, ausente esa semana; la señorita Pell, la institutriz; Rupert Ashby, invitado; su hermano Edmund, de Combe Ferrers; Vivien Marsh, 20, invitada y modelo.",
+    "Lugares: Saltmere, la casa de los Carrow. El Jardín de los Cañones, una terraza amurallada frente al mar, bajo la casa, donde pintaba Ambrose; las voces llegan hasta el sendero de abajo. Combe Ferrers, la casa de los Ashby, al otro lado de la ría, en bote.",
+    "Superintendente Walter Brand: coniína en los posos del vaso de Ambrose. Nada en la botella de cerveza helada que le había llevado Catherine.",
+    "Brand: la botella solo tenía huellas de Ambrose, en un ángulo en que nadie la sujetaría de forma natural. Faltaban las de Catherine, aunque ella admitió haberla llevado y servido.",
+    "Brand: en un cajón del dormitorio de Catherine apareció un frasco vacío de perfume de jazmín con restos de coniína. Solo tenía las huellas de ella.",
+    "Doctor Penrose: muerte hacia las 14:00. El veneno se ingirió entre dos y tres horas y media antes. La cicuta puede empezar a entumecer las piernas en media hora; la mente permanece lúcida.",
+    "La acusación (Quentin Lorne KC, ayudante del fiscal): Catherine envenenó la cerveza helada que sirvió a las 11:30. La señorita Marsh juró haberla visto robar la coniína. Catherine admitió el robo y dijo que la quería para sí misma.",
+    "La defensa (sir Miles Harcourt): suicidio. En privado dice que su clienta nunca luchó. Sus procuradores, Tilney's, dicen lo mismo; el viejo abogado de la familia, Josiah Wren, dice que pareció alegrarse de que la condenaran.",
+    "Tras la muerte, Nora, de 15 años, fue enviada de inmediato con lady Pascoe, por orden de Catherine, y la mantuvieron alejada del juicio."
+  ],
+  "facts": {
+    "f03": "Catherine Carrow fue la última en salir del laboratorio. Edmund estaba en la puerta hablando con Vivien, de espaldas a la sala, y notó un fuerte olor a jazmín cuando salió Catherine.",
+    "f04": "Vivien Marsh, de cara al laboratorio mientras Edmund le hablaba, vio a Catherine llenar de coniína un frasquito de perfume. Vivien no se lo dijo a nadie hasta que llegó la policía al día siguiente.",
+    "f09": "Vivien estuvo sentada en el banco de la terraza, justo debajo de la ventana abierta de la biblioteca, durante toda la conversación de Ambrose y Catherine. Se marchó con el rostro lívido.",
+    "f12": "la señorita Pell se encontró con Vivien en el rellano del ala oeste, junto al dormitorio de Catherine. Vivien dijo que había subido por un jersey, pero todas las habitaciones de invitados estaban en el ala este.",
+    "f13": "Nora vio a Vivien volver al Jardín de los Cañones con un jersey al brazo. Hacía un calor abrasador, y no se lo puso en ningún momento.",
+    "f14": "en el sendero bajo el Jardín de los Cañones, Rupert y Edmund oyeron a Catherine gritar «¡Es demasiado cruel!» y a Ambrose responder «Está decidido. Yo me ocupo de su equipaje». Ambos supusieron que hablaban del internado de Nora.",
+    "f15": "la señorita Pell había terminado todo el equipaje de Nora para el internado, y el baúl ya había salido hacia allí en tren, dos días antes de la muerte. No quedaba nada por empacar.",
+    "f16": "Ambrose nunca movía un dedo en casa. Jamás hacía el equipaje, ni siquiera el suyo, y dejaba todo lo relativo al internado de Nora en manos de Catherine y la señorita Pell. Catherine estaba a favor del internado.",
+    "f17": "Rupert se asomó al Jardín de los Cañones antes de que Catherine llevara cerveza alguna. Ambrose se tambaleaba, con las piernas rígidas, y bromeó con que le estaba dando lumbago.",
+    "f18": "cuando Rupert se asomó al Jardín de los Cañones, antes de que Catherine llevara cerveza alguna, ya había un vaso de cerveza vacío en el banco junto al caballete.",
+    "f19": "Nora, desde la verja del Jardín de los Cañones, vio a Catherine servir la cerveza helada en un vaso ya usado. Aún tenía espuma y posos en el fondo.",
+    "f20": "Ambrose guardaba su propia reserva de cerveza en la caseta del Jardín de los Cañones. Siempre estaba tibia, y él se quejaba, pero cualquiera que posara para él podía alcanzarla.",
+    "f21": "Catherine y la señorita Pell encontraron a Nora junto a la nevera con una botella de cerveza en la mano, colorada y con cara de culpa. Catherine le quitó la botella, la miró de un modo muy extraño y se la llevó ella misma a Ambrose.",
+    "f22": "Catherine le sirvió la cerveza helada a Ambrose en el Jardín de los Cañones. Él se la bebió de un trago, hizo una mueca y dijo: «Hoy todo sabe horrible».",
+    "f24": "cuando sonó la campana del almuerzo, Edmund vio a Ambrose por la verja, desplomado en su asiento, inmóvil, con la mirada clavada en el lienzo. Vivien acababa de dejarlo, radiante, y dijo que él no quería que lo molestaran.",
+    "f25": "después de que hallaran muerto a Ambrose, la señorita Pell volvió sin hacer ruido y vio a Catherine limpiar la botella de cerveza con su pañuelo y luego apretar contra ella los dedos del muerto. La señorita Pell lo calló durante dieciséis años.",
+    "f26": "cuando Nora era un bebé, Catherine, en un arrebato de celos, le arrojó un pisapapeles y la dejó ciega de un ojo. Pasó el resto de su vida intentando reparar el daño.",
+    "f27": "Catherine le escribió a Nora desde la cárcel: «Una tiene que pagar sus deudas. Está bien, cariño. Estoy en paz». En la carta no decía que fuera inocente, aunque Nora nunca lo había dudado.",
+    "f30": "el retrato de Vivien que Ambrose estaba terminando cuando murió, hoy colgado en Combe Ferrers, tenía unos ojos vivos y triunfantes, sin nada de ternura, muy distintos de sus bocetos anteriores de ella."
+  },
+  "characters": {
+    "c1": { "role": "Mejor amigo de la víctima", "publicBio": "52 años. Corredor de bolsa adinerado. Creció en la casa vecina a la de Ambrose Carrow y se alojaba en Saltmere cuando este murió. Nunca ha dudado del veredicto." },
+    "c2": { "role": "Vecino y herbolario aficionado", "publicBio": "55 años. Señor de Combe Ferrers, al otro lado de la ría de Saltmere. El veneno salió de su laboratorio, que cerró después. Rara vez sale de casa." },
+    "c3": { "role": "Modelo y amante de la víctima, hoy lady Halloran", "publicBio": "36 años. A los veinte era la modelo joven y rica por la que Ambrose pensaba dejar a su esposa. Desde entonces se ha casado tres veces. Declaró contra Catherine en el juicio." },
+    "c4": { "role": "Institutriz de Nora", "publicBio": "64 años. Institutriz toda su vida, hoy retirada en una habitación de alquiler. Estaba con Catherine cuando se halló el cadáver." },
+    "c5": { "role": "Media hermana de Catherine", "publicBio": "31 años. Arqueóloga distinguida, ciega de un ojo desde la infancia. Tenía quince años cuando Ambrose murió, y esa misma noche la enviaron lejos. Es la única que dice que Catherine era inocente." }
+  },
+  "solution": {
+    "motive": "Ambrose la había utilizado para un cuadro y pensaba echarla cuando lo terminara. Ella lo oyó decirlo.",
+    "explanation": "Vivien, bajo la ventana de la biblioteca, oyó a Ambrose prometerle a Catherine que nunca la dejaría. Había visto a Catherine robar la coniína, así que subió «por un jersey» en un día abrasador, extrajo veneno del frasco de la habitación de Catherine y a las 10:45 le dio a Ambrose una cerveza tibia envenenada. A las 11:20 ya se le entumecían las piernas. Cuando a las 11:30 llegó la cerveza helada e inofensiva de Catherine, dijo que todo sabía horrible, porque algo ya le había sabido así. «Yo me ocupo de su equipaje» se refería a Vivien: el baúl de Nora ya había salido. Catherine, al encontrar a Nora con la cerveza, creyó que la muchacha lo había matado con una broma. Limpió la botella para simular un suicidio, lo que demuestra que no sabía que el veneno estaba solo en el vaso, y aceptó la cárcel para pagarle a Nora el ojo que le había costado. El retrato muestra a una joven que ve morir a su víctima. Después de dieciséis años, ningún tribunal podría condenarla. «La que murió fui yo», dice Vivien."
+  }
+}

@@ -33,25 +33,25 @@ export default function Notebook({ state, game }: { state: GameState; game: Game
       </AnimatePresence>
       <button
         className={`notebook ${newClues.length ? 'new' : ''}`}
-        aria-label={`Notebook, ${game.clues.length} entries${newClues.length ? `, ${newClues.length} new` : ''}`}
+        aria-label={`Cuaderno, entradas: ${game.clues.length}${newClues.length ? `, nuevas: ${newClues.length}` : ''}`}
         onClick={() => { setSlip(''); setOpen(true); }}
       >
-        <span>Notebook</span>
+        <span>Cuaderno</span>
       </button>
       {open && (
-        <Dialog label="Notebook" className="pages" onClose={() => { setOpen(false); clearNewClues(); }}>
+        <Dialog label="Cuaderno" className="pages" onClose={() => { setOpen(false); clearNewClues(); }}>
           <div className="scroll" tabIndex={0}>
-            <h2>What I have learned</h2>
-            {game.clues.length === 0 && <p>Nothing yet. Someone will let something slip.</p>}
+            <h2>Lo que he averiguado</h2>
+            {game.clues.length === 0 && <p>Nada todavía. A alguien se le escapará algo.</p>}
             <ol>
               {game.clues.map((c) => (
                 <li key={c.factId} className={newClues.some((n) => n.factId === c.factId) ? 'ink' : ''}>
-                  {sentence(c.text)} <small>from {nameOf(c.characterId)}</small>
+                  {sentence(c.text)} <small>según {nameOf(c.characterId)}</small>
                 </li>
               ))}
             </ol>
           </div>
-          <button className="button" onClick={() => { setOpen(false); clearNewClues(); }}>Close</button>
+          <button className="button" onClick={() => { setOpen(false); clearNewClues(); }}>Cerrar</button>
         </Dialog>
       )}
     </>

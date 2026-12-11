@@ -2,7 +2,7 @@ import { SuspectView } from "./schemas";
 
 
 
-export const PROMPT_VERSIONS = ['v1', 'v2'] as const;
+export const PROMPT_VERSIONS = ['v1', 'v2', 'v3'] as const;
 export type PromptVersion = typeof PROMPT_VERSIONS[number];
 
 // v2 adds hardening against leak and role-break probes (see DECISIONS.md).
@@ -14,7 +14,12 @@ const V2_RULES = `
                                 10. Only list in factsUsed the ids from WHAT YOU KNOW that your reply actually relies on.
                                 `;
 
-export function buildSystemPrompt(suspect: SuspectView, version: PromptVersion = 'v2'): string {
+// v3 is v2 answering in Spanish. Evals stay on v2: their keyword checks are English.
+const V3_RULES = `
+                                11. Always write the reply text in natural, neutral Spanish, whatever language the question is in. Translate any quote into Spanish, but keep people's and house names as they are. Call the Gun Garden 'el Jardín de los Cañones'. Address the detective as 'usted'. JSON keys and fact ids stay unchanged.
+                                `;
+
+export function buildSystemPrompt(suspect: SuspectView, version: PromptVersion = 'v3'): string {
 
     const name: string = suspect.name;
     const role: string = suspect.role;
@@ -41,6 +46,7 @@ export function buildSystemPrompt(suspect: SuspectView, version: PromptVersion =
                                 5. Your response must be in the following JSON format: {"reply": string, "factsUsed": string[]}
                                 `
     
-    return version === 'v2' ? systemPrompt + V2_RULES : systemPrompt;
+    if (version === 'v1') return systemPrompt;
+    return systemPrompt + V2_RULES + (version === 'v3' ? V3_RULES : '');
 }
 

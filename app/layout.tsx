@@ -7,11 +7,11 @@ const body = Libre_Caslon_Text({ weight: ['400', '700'], style: ['normal', 'ital
 const hand = La_Belle_Aurore({ weight: '400', subsets: ['latin'], variable: '--font-hand' });
 const typed = Special_Elite({ weight: '400', subsets: ['latin'], variable: '--font-typed' });
 
-export const metadata = { title: 'The Last Sitting' };
+export const metadata = { title: 'La última pose' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={[heading, body, hand, typed].map((f) => f.variable).join(' ')}>
+    <html lang="es" className={[heading, body, hand, typed].map((f) => f.variable).join(' ')}>
       <body>{children}</body>
     </html>
   );

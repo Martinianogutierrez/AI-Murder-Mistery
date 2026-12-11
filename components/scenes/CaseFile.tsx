@@ -8,18 +8,18 @@ import { Scene } from '../shared/Art';
 type Block = { tag: 'h1' | 'h2' | 'p'; text: string };
 
 export const longDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 function blocksOf(view: PublicView): Block[] {
   return [
     { tag: 'h1', text: view.title },
     { tag: 'p', text: view.context },
-    { tag: 'h2', text: 'The deceased' },
+    { tag: 'h2', text: 'El fallecido' },
     { tag: 'p', text: `${view.victim.name}. ${view.victim.description}.` },
-    { tag: 'p', text: `Died ${longDate(view.dateOfDeath)}, about ${view.timeOfDeath.slice(0, 5)}. ${view.setting}. ${view.method}.` },
-    { tag: 'h2', text: 'From the record' },
+    { tag: 'p', text: `Murió el ${longDate(view.dateOfDeath)}, hacia las ${view.timeOfDeath.slice(0, 5)}. ${view.setting}. ${view.method}.` },
+    { tag: 'h2', text: 'Del expediente' },
     ...view.evidence.map((text): Block => ({ tag: 'p', text })),
-    { tag: 'h2', text: 'To be questioned' },
+    { tag: 'h2', text: 'Por interrogar' },
     ...view.characters.map((c): Block => ({ tag: 'p', text: `${c.name}, ${c.role.charAt(0).toLowerCase()}${c.role.slice(1)}. ${c.bio}` })),
   ];
 }
@@ -64,7 +64,7 @@ export default function CaseFile({ state, game }: { state: GameState; game: Game
           className="paper scroll typed"
           tabIndex={0}
           role="region"
-          aria-label="Case file"
+          aria-label="Expediente del caso"
           onWheel={(e) => { if (e.deltaY < 0) follow.current = false; }}
           onScroll={(e) => {
             const top = e.currentTarget.scrollTop;
@@ -94,9 +94,9 @@ export default function CaseFile({ state, game }: { state: GameState; game: Game
         </div>
       </div>
       <nav className="top-nav">
-        {typing && <button className="button" onClick={() => setShown(total)}>Skip</button>}
+        {typing && <button className="button" onClick={() => setShown(total)}>Saltar</button>}
         <button className="button" onClick={() => state.go('room')}>
-          {firstVisit ? 'Enter the Room' : 'Back to the Room'}
+          {firstVisit ? 'Entrar en la sala' : 'Volver a la sala'}
         </button>
       </nav>
     </>

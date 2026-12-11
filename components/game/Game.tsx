@@ -15,8 +15,8 @@ export default function Game({ id }: { id: string }) {
   if (!game) {
     return (
       <main className="screen centred">
-        <p role={error ? 'alert' : 'status'}>{error || 'Lighting the lamps…'}</p>
-        {error && <Link className="button" href="/">Back to Title</Link>}
+        <p role={error ? 'alert' : 'status'}>{error || 'Encendiendo las lámparas…'}</p>
+        {error && <Link className="button" href="/">Volver al inicio</Link>}
       </main>
     );
   }

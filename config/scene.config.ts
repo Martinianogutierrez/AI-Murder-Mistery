@@ -24,7 +24,7 @@ export const ZOOM = { scale: 2.3, to: { x: 27, y: 42 } };
 
 // Click for a line of flavour. Positions match scenes/room.png.
 export const FLAVOUR = [
-  { name: 'The covered easel', x: 28, y: 48, line: 'A dust sheet over a canvas. Nobody in the room has looked at it directly.' },
-  { name: 'The seascape', x: 50, y: 31, line: 'A cold grey sea, done quickly. Saltmere, perhaps, before anyone had reason to remember it.' },
-  { name: 'The decanter', x: 84, y: 59, line: 'Whisky, two fingers lower than when the guests arrived.' },
+  { name: 'El caballete cubierto', x: 28, y: 48, line: 'Una sábana sobre un lienzo. Nadie en la sala lo ha mirado de frente.' },
+  { name: 'La marina', x: 50, y: 31, line: 'Un mar frío y gris, pintado con prisa. Saltmere, quizá, antes de que alguien tuviera motivos para recordarlo.' },
+  { name: 'La licorera', x: 84, y: 59, line: 'Whisky, dos dedos menos que cuando llegaron los invitados.' },
 ];

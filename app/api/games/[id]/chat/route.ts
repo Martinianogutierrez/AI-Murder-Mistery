@@ -11,15 +11,15 @@ const Body = z.object({ characterId: z.string(), message: z.string().trim().min(
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const game = await loadOwnedGame((await params).id);
-  if (!game) return errorResponse(404, 'Game not found');
+  if (!game) return errorResponse(404, 'Partida no encontrada');
 
   const body = Body.safeParse(await req.json().catch(() => null));
-  if (!body.success) return errorResponse(400, 'Message must be 1 to 500 characters');
+  if (!body.success) return errorResponse(400, 'El mensaje debe tener entre 1 y 500 caracteres');
   const { characterId, message } = body.data;
-  if (game.status !== 'in_progress') return errorResponse(409, 'The game is over');
+  if (game.status !== 'in_progress') return errorResponse(409, 'La partida ha terminado');
 
   const suspect = getSuspectView(CASE_PATH, characterId);
-  if (!suspect) return errorResponse(400, 'Unknown suspect');
+  if (!suspect) return errorResponse(400, 'Sospechoso desconocido');
 
   const history = await db
     .select()
@@ -33,7 +33,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     .set({ questionsUsed: sql`${games.questionsUsed} + 1` })
     .where(and(eq(games.id, game.id), eq(games.status, 'in_progress'), lt(games.questionsUsed, MAX_QUESTIONS)))
     .returning({ questionsUsed: games.questionsUsed });
-  if (!reserved.length) return errorResponse(429, 'No questions left');
+  if (!reserved.length) return errorResponse(429, 'No quedan preguntas');
 
   // Newline-delimited JSON: {delta}..., then {done, ...} or {error}.
   const encoder = new TextEncoder();
@@ -96,7 +96,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             .where(and(eq(games.id, game.id), gt(games.questionsUsed, 0)))
             .catch((e) => console.error('refund failed:', e));
         }
-        send({ error: 'The suspect could not answer. Try again.' });
+        send({ error: 'El sospechoso no pudo responder. Inténtalo de nuevo.' });
       }
       try {
         controller.close();
