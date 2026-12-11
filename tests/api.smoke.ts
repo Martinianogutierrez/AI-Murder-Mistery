@@ -20,7 +20,7 @@ const call = (path: string, body?: unknown, c = cookie) =>
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 const question = { characterId: characters[0].id, message: 'Where were you that night?' };
-const SECRET = /killerId|killerName|isKiller|"knows|trajectory|persona|factsUsed|explanation/;
+const SECRET = /killerId|killerName|isKiller|"knows|trajectory|"persona"|factsUsed|explanation/;
 
 assert.doesNotMatch(text, SECRET);
 

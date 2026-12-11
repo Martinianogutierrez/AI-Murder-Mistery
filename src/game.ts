@@ -51,15 +51,15 @@ rl.on('line', (input: string) => {
             gameState = 'ask';
 
             rl.setPrompt(`
-You are now interrogating ${character.name}. 
-Type /switch to change suspects or /accuse to submit your final verdict.
-Type your question: `);
+Estás interrogando a ${character.name}.
+Escribe /switch para cambiar de sospechoso o /accuse para dar tu veredicto.
+Escribe tu pregunta: `);
             rl.prompt();
 
             suspectSystemPrompt = loadSuspectPrompt(character.id);
         } else {
             rl.setPrompt(`
-Don't know that suspect. Try with another one: `
+No conozco a ese sospechoso. Prueba con otro: `
             );
             rl.prompt();
         }
@@ -74,25 +74,25 @@ Don't know that suspect. Try with another one: `
             const solution = getSolution(CASE_PATH);
             if (character.id === solution.killerId) {
                 rl.setPrompt(`
-Yes! You solved it! The killer is ${character.name}.
+¡Sí! ¡Lo resolviste! La culpa es de ${character.name}.
 
-Explanation: ${solution.explanation}
-Motive: ${solution.motive}`
+Explicación: ${solution.explanation}
+Móvil: ${solution.motive}`
                 );
                 rl.prompt();
             } else {
                 rl.setPrompt(`
-No, ${character.name} is not the killer.
-The killer is ${solution.killerName}.
+No, la culpa no es de ${character.name}.
+Es de ${solution.killerName}.
 
-Explanation: ${solution.explanation}
-Motive: ${solution.motive}
+Explicación: ${solution.explanation}
+Móvil: ${solution.motive}
                 `);
                 rl.prompt();
             }
         } else {
             rl.setPrompt(`
-Don't know that suspect. Try with another one`
+No conozco a ese sospechoso. Prueba con otro`
             );
             rl.prompt();
         }
@@ -105,38 +105,38 @@ Don't know that suspect. Try with another one`
 function showIntro(caseData: PublicView) {
 
     let introText = `
-Welcome, Detective. A murder has been committed, and the suspects are waiting.
+Te damos la bienvenida, detective. Se ha cometido un asesinato y los sospechosos esperan.
 
-                        --- HOW TO PLAY ---
-1. Review the Case Briefing and Suspect List below to get your bearings.
-2. Enter a suspect's name to start questioning them in real-time.
-3. Cross-reference their responses, trajectories, and known facts to spot 
-contradictions and uncover the truth.
-4. Available commands during interrogation:
-- /switch  : Return to the suspect selection menu.
-- /accuse  : Submit your final verdict when you're ready to name the killer.
-- /quit    : Terminate the interrogation session and exit.
+                        --- CÓMO JUGAR ---
+1. Lee el resumen del caso y la lista de sospechosos para orientarte.
+2. Escribe el nombre de un sospechoso para empezar a interrogarlo.
+3. Contrasta sus respuestas y los hechos conocidos para detectar
+contradicciones y descubrir la verdad.
+4. Comandos disponibles durante el interrogatorio:
+- /switch  : Volver a la selección de sospechosos.
+- /accuse  : Dar tu veredicto cuando quieras nombrar al asesino.
+- /quit    : Terminar el interrogatorio y salir.
 
 ================================================================================
-                                CASE BRIEFING
+                                RESUMEN DEL CASO
 ================================================================================
-Title        : ${caseData.title}
-Victim       : ${caseData.victim.name} (${caseData.victim.description})
-Date & Time  : ${caseData.dateOfDeath} at ${caseData.timeOfDeath}
-Location     : ${caseData.setting}
-Cause        : ${caseData.method}
+Título       : ${caseData.title}
+Víctima      : ${caseData.victim.name} (${caseData.victim.description})
+Fecha y hora : ${caseData.dateOfDeath} a las ${caseData.timeOfDeath}
+Lugar        : ${caseData.setting}
+Causa        : ${caseData.method}
 
 ${caseData.context}
 
 ${caseData.evidence.map(e => `- ${e}`).join('\n')}
 
 ================================================================================
-                                SUSPECTS ON SITE
+                                SOSPECHOSOS
 ================================================================================
 ${caseData.characters.map(c => `${c.name} — ${c.role}\n"${c.bio}"`).join('\n\n')}
 ================================================================================
 
-Type a suspect's name to begin the interrogation: `;
+Escribe el nombre de un sospechoso para empezar el interrogatorio: `;
 
     rl.setPrompt(introText);
     rl.prompt();
@@ -146,12 +146,12 @@ Type a suspect's name to begin the interrogation: `;
 
 
 async function handleAskSuspect(systemPrompt: string, input: string) {
-    rl.setPrompt("The suspect is thinking...");
+    rl.setPrompt("El sospechoso está pensando...");
     rl.prompt();
 
     let { reply: suspectResponse } = await askAiSuspect(input.trim(), MODEL_ID, systemPrompt);
     
-    rl.setPrompt(suspectResponse + "\n\nType your next question or command:");
+    rl.setPrompt(suspectResponse + "\n\nEscribe tu próxima pregunta o un comando:");
     rl.prompt();
 }
 
@@ -161,7 +161,7 @@ function showSuspectList() {
 
     let suspectListText = `
 ================================================================================
-                                SUSPECTS ON SITE
+                                SOSPECHOSOS
 ================================================================================
 ${getPublicView(CASE_PATH).characters.map(c => `${c.name} — ${c.role}\n"${c.bio}"`).join('\n\n')}
 ================================================================================
@@ -197,8 +197,8 @@ function resetSuspect() {
 function handleAccuse() {
             gameState = 'accuse';
         rl.setPrompt(`
-You are ready to accuse?!
-Very well, type the suspect you wish to accuse:  
+¿Quieres hacer tu acusación?
+Muy bien, escribe el nombre del sospechoso:  
                     `);
         rl.prompt();
 }

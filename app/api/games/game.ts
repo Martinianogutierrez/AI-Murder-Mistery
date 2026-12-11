@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { and, asc, eq } from 'drizzle-orm';
 import { db } from '../../../db/index';
 import { games, messages } from '../../../db/schema';
+import { loadSpanishCase } from '../../../src/caseViews';
 import { CaseFileSchema } from '../../../src/schemas';
 
 export const CASE_PATH = 'src/cases/last-sitting.json';
@@ -21,7 +22,7 @@ export async function loadOwnedGame(id: string) {
 
 // Clues a suspect has revealed, oldest first. Undiscovered facts must never reach the browser.
 export async function loadClues(gameId: string) {
-  const { facts, characters } = loadCase();
+  const { facts, characters } = loadSpanishCase(CASE_PATH);
   const replies = await db
     .select({ characterId: messages.characterId, factsUsed: messages.factsUsed })
     .from(messages)

@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import { CaseFileSchema } from './schemas';
+import { CaseFileSchema, CaseTextSchema } from './schemas';
 
 function verifyCase(filePath: string) {
   const rawData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
@@ -51,6 +51,15 @@ function verifyCase(filePath: string) {
   caseData.facts.filter((f) => f.isClue && !known.has(f.id)).forEach((f) => {
     console.warn(`  Warning: clue ${f.id} is known by nobody`);
   });
+
+  // 7. The Spanish text, when the case has one, must cover every clue and character
+  const esPath = filePath.replace('src/cases/', 'src/cases/es/');
+  if (fs.existsSync(esPath)) {
+    const es = CaseTextSchema.parse(JSON.parse(fs.readFileSync(esPath, 'utf-8')));
+    caseData.facts.filter((f) => f.isClue && !es.facts[f.id]).forEach((f) => errors.push(`Clue ${f.id} has no Spanish text`));
+    caseData.characters.filter((c) => !es.characters[c.id]).forEach((c) => errors.push(`Character ${c.id} has no Spanish text`));
+    if (es.evidence.length !== caseData.evidence.length) errors.push('Spanish evidence count differs');
+  }
 
   // Final Verdict
   if (errors.length > 0) {

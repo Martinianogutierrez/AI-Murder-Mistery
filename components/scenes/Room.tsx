@@ -72,7 +72,7 @@ export default function Room({ state, game }: { state: GameState; game: GameData
                 key={c.id}
                 ref={(el) => { buttons.current[c.id] = el; }}
                 className={`suspect ${lit === c.id ? 'lit' : ''}`}
-                aria-label={`Question ${c.name}, ${c.role}`}
+                aria-label={`Interrogar a ${c.name}, ${c.role}`}
                 style={{
                   left: `${p.x}%`, bottom: `${p.bottom}%`, height: `${p.height}%`, aspectRatio: p.aspect,
                   zIndex: lit === c.id && !suspectId ? 60 : 10 + p.depth, '--depth': p.depth,
@@ -99,8 +99,8 @@ export default function Room({ state, game }: { state: GameState; game: GameData
 
       {!suspectId && (
         <nav className="top-nav">
-          <button className="button" onClick={() => state.go('caseFile')}>Case File</button>
-          <button className="button danger" onClick={() => state.go('accusation')}>Accuse</button>
+          <button className="button" onClick={() => state.go('caseFile')}>Expediente</button>
+          <button className="button danger" onClick={() => state.go('accusation')}>Acusar</button>
         </nav>
       )}
       <p className="caption" role="status">{!suspectId && flavour}</p>

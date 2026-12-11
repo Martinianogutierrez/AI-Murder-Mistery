@@ -1,12 +1,12 @@
 import { asc, eq } from 'drizzle-orm';
 import { db } from '../../../../db/index';
 import { accusations, messages } from '../../../../db/schema';
-import { getPublicView } from '../../../../src/caseViews';
-import { CASE_PATH, MAX_QUESTIONS, errorResponse, loadCase, loadClues, loadOwnedGame } from '../game';
+import { getPublicView, getSolution } from '../../../../src/caseViews';
+import { CASE_PATH, MAX_QUESTIONS, errorResponse, loadClues, loadOwnedGame } from '../game';
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const game = await loadOwnedGame((await params).id);
-  if (!game) return errorResponse(404, 'Game not found');
+  if (!game) return errorResponse(404, 'Partida no encontrada');
 
   const history = await db
     .select({ characterId: messages.characterId, role: messages.role, content: messages.content })
@@ -35,6 +35,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
 }
 
 function resultOf(correct: boolean) {
-  const { killerName, motive, explanation } = loadCase().solution;
+  const { killerName, motive, explanation } = getSolution(CASE_PATH);
   return { correct, killerName, motive, explanation };
 }

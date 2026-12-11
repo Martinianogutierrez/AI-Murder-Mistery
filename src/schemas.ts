@@ -41,6 +41,15 @@ export const CaseFileSchema = z.object({
   }),
 });
 
+// Spanish text shown to the player, keyed by id. The case file itself stays in English for the AI.
+export const CaseTextSchema = CaseFileSchema.pick({
+  title: true, context: true, setting: true, victim: true, method: true, evidence: true,
+}).extend({
+  facts: z.record(z.string(), z.string()),
+  characters: z.record(z.string(), CharacterSchema.pick({ role: true, publicBio: true })),
+  solution: CaseFileSchema.shape.solution.pick({ motive: true, explanation: true }),
+});
+
 export const PublicViewSchema = z.object({
   title: z.string(),
   context: z.string().max(1000),

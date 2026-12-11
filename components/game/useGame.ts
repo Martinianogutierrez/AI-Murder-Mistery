@@ -34,7 +34,7 @@ const postJson = (url: string, body: object = {}) =>
   fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 async function errorOf(res: Response | null) {
-  return (await res?.json().catch(() => null))?.error ?? 'Something went wrong. Try again.';
+  return (await res?.json().catch(() => null))?.error ?? 'Algo salió mal. Inténtalo de nuevo.';
 }
 
 async function* readEvents(res: Response): AsyncGenerator<ChatEvent> {
@@ -65,7 +65,7 @@ export function useGame(id: string) {
     (async () => {
       const res = await fetch(url).catch(() => null);
       if (!current) return;
-      if (!res?.ok) return setError('This case could not be opened.');
+      if (!res?.ok) return setError('No se pudo abrir este caso.');
       const data: GameData = await res.json();
       if (!current) return;
       setScreen(data.status !== 'in_progress' ? 'resolution' : data.caseFileSeen ? 'room' : 'caseFile');
@@ -119,9 +119,9 @@ export function useGame(id: string) {
           });
         }
       }
-      if (!answered) throw new Error('The line went dead. Try again.');
+      if (!answered) throw new Error('Se cortó la comunicación. Inténtalo de nuevo.');
     } catch (e) {
-      setError(e instanceof TypeError ? 'No connection. Try again.' : (e as Error).message);
+      setError(e instanceof TypeError ? 'Sin conexión. Inténtalo de nuevo.' : (e as Error).message);
     }
     setPending(null);
     return answered;
@@ -153,7 +153,7 @@ export function useNewGame() {
     setError('');
     const res = await postJson('/api/games').catch(() => null);
     if (res?.ok) return router.push('/game/' + (await res.json()).id);
-    setError('The case could not be opened. Try again.');
+    setError('No se pudo abrir el caso. Inténtalo de nuevo.');
     setStarting(false);
   }
   return { start, starting, error };

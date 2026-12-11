@@ -34,10 +34,10 @@ export default function Accusation({ state, game }: { state: GameState; game: Ga
             animate={{ opacity: 1, scale: 1, letterSpacing: '0.04em' }}
             transition={{ delay: 0.5, duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
           >
-            {solution.correct ? 'The Truth Comes to Light' : 'An Innocent Accused'}
+            {solution.correct ? 'La verdad sale a la luz' : 'Has acusado a un inocente'}
           </motion.h1>
         ) : (
-          <h1>Who is guilty?</h1>
+          <h1>¿Quién es culpable?</h1>
         )}
       </header>
 
@@ -49,7 +49,7 @@ export default function Accusation({ state, game }: { state: GameState; game: Ga
             <motion.button
               key={c.id}
               className={`accused ${on ? 'lit' : ''}`}
-              aria-label={`Accuse ${c.name}`}
+              aria-label={`Acusar a ${c.name}`}
               disabled={!!solution}
               animate={{ opacity: !focus || on ? 1 : accusedId ? 0.12 : 0.35, scale: accusedId === c.id ? 1.12 : 1 }}
               transition={{ duration: accusedId ? 1 : 0.4 }}
@@ -70,20 +70,20 @@ export default function Accusation({ state, game }: { state: GameState; game: Ga
         <p role="alert">{state.error}</p>
         {solution ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8, duration: 0.8 }}>
-            <button className="button" autoFocus onClick={() => state.go('resolution')}>See the Resolution</button>
+            <button className="button" autoFocus onClick={() => state.go('resolution')}>Ver el desenlace</button>
           </motion.div>
         ) : (
-          <button className="button" onClick={() => state.go('room')}>Back to the Room</button>
+          <button className="button" onClick={() => state.go('room')}>Volver a la sala</button>
         )}
       </footer>
 
       {chosen && !solution && (
-        <Dialog label={`Accuse ${name}`} className="confirm" onClose={() => !busy && setChosen(null)}>
-          <h2>Accuse {name}?</h2>
-          <p>You may accuse only once. This closes the case.</p>
+        <Dialog label={`Acusar a ${name}`} className="confirm" onClose={() => !busy && setChosen(null)}>
+          <h2>¿Acusar a {name}?</h2>
+          <p>Solo puedes acusar una vez. Esto cierra el caso.</p>
           <div className="row">
-            <button className="button" disabled={busy} onClick={() => setChosen(null)}>Not yet</button>
-            <button className="button danger" disabled={busy} onClick={confirm}>Accuse</button>
+            <button className="button" disabled={busy} onClick={() => setChosen(null)}>Todavía no</button>
+            <button className="button danger" disabled={busy} onClick={confirm}>Acusar</button>
           </div>
         </Dialog>
       )}

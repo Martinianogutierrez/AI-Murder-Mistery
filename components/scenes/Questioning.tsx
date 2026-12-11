@@ -52,7 +52,7 @@ export default function Questioning({ id, state, game }: { id: string; state: Ga
 
       <motion.section
         className="chat"
-        aria-label={`Questioning ${suspect.name}`}
+        aria-label={`Interrogatorio de ${suspect.name}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, transition: { delay: 0.8, duration: 0.6 } }}
         exit={{ opacity: 0, transition: { duration: 0.3 } }}
@@ -62,16 +62,16 @@ export default function Questioning({ id, state, game }: { id: string; state: Ga
             <h1>{suspect.name}</h1>
             <p>{suspect.role}</p>
           </div>
-          <button className="button" onClick={() => selectSuspect(null)}>Back to the Room</button>
+          <button className="button" onClick={() => selectSuspect(null)}>Volver a la sala</button>
         </header>
 
-        <div className="log scroll" ref={log} tabIndex={0} role="log" aria-label="Conversation" aria-busy={!!mine}>
+        <div className="log scroll" ref={log} tabIndex={0} role="log" aria-label="Conversación" aria-busy={!!mine}>
           <div className="log-inner">
             {messages.map((m, i) => <p key={i} className={m.role === 'user' ? 'you' : 'them'}>{m.content}</p>)}
             {mine && <p className="you">{mine.question}</p>}
             {mine && (mine.reply
               ? <p className="them">{mine.reply}</p>
-              : <p className="thinking" aria-label={`${suspect.name} is thinking`}><i /><i /><i /></p>)}
+              : <p className="thinking" aria-label={`${suspect.name} está pensando`}><i /><i /><i /></p>)}
             {error && <p className="error" role="alert">{error}</p>}
           </div>
         </div>
@@ -79,17 +79,17 @@ export default function Questioning({ id, state, game }: { id: string; state: Ga
         <form onSubmit={send}>
           <input
             ref={input}
-            aria-label={`Your question to ${suspect.name}`}
-            placeholder={left <= 0 ? 'You have no questions left. It is time to accuse.' : pending && !mine ? 'Another suspect is still answering…' : 'Ask a question…'}
+            aria-label={`Tu pregunta para ${suspect.name}`}
+            placeholder={left <= 0 ? 'No te quedan preguntas. Es hora de acusar.' : pending && !mine ? 'Otro sospechoso aún está respondiendo…' : 'Haz una pregunta…'}
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={500}
             readOnly={!!pending}
             disabled={left <= 0}
           />
-          <button className="button" disabled={blocked || !text.trim()}>Ask</button>
+          <button className="button" disabled={blocked || !text.trim()}>Preguntar</button>
         </form>
-        <p className="questions-left">{left} of {game.maxQuestions} questions left</p>
+        <p className="questions-left">Preguntas restantes: {left} de {game.maxQuestions}</p>
       </motion.section>
     </>
   );

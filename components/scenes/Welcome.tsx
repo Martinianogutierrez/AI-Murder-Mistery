@@ -24,19 +24,19 @@ export default function Welcome({ title, savedId }: { title: string; savedId?: s
         <Ambience />
         <motion.h1 className="game-title" {...lampOn(1)}>{title}</motion.h1>
         <motion.div className="menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4, duration: 1.2 }}>
-          {savedId && <Link className="button" href={`/game/${savedId}`}>Continue</Link>}
+          {savedId && <Link className="button" href={`/game/${savedId}`}>Continuar</Link>}
           <button className="button" disabled={starting} onClick={() => (savedId ? setConfirming(true) : start())}>
-            {starting ? 'Opening the case…' : 'New Game'}
+            {starting ? 'Abriendo el caso…' : 'Nueva partida'}
           </button>
           <p role="alert">{error}</p>
         </motion.div>
         {confirming && (
-          <Dialog label="Start a new game" className="confirm" onClose={() => setConfirming(false)}>
-            <h2>Begin again?</h2>
-            <p>Your unfinished case will be closed for good.</p>
+          <Dialog label="Empezar una nueva partida" className="confirm" onClose={() => setConfirming(false)}>
+            <h2>¿Empezar de nuevo?</h2>
+            <p>Tu caso sin terminar se cerrará para siempre.</p>
             <div className="row">
-              <button className="button" disabled={starting} onClick={() => setConfirming(false)}>Keep it</button>
-              <button className="button danger" disabled={starting} onClick={() => { setConfirming(false); start(); }}>New Game</button>
+              <button className="button" disabled={starting} onClick={() => setConfirming(false)}>Conservarlo</button>
+              <button className="button danger" disabled={starting} onClick={() => { setConfirming(false); start(); }}>Nueva partida</button>
             </div>
           </Dialog>
         )}
