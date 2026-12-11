@@ -8,6 +8,8 @@ export const games = sqliteTable('games', {
   caseId: text().notNull(),
   status: text({ enum: ['in_progress', 'won', 'lost'] }).notNull().default('in_progress'),
   questionsUsed: integer().notNull().default(0),
+  // Nullable on purpose: drizzle-kit push would empty the table to add a NOT NULL column.
+  caseFileSeen: integer({ mode: 'boolean' }),
   createdAt: createdAt(),
 });
 

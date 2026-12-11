@@ -1,22 +1,12 @@
-'use client';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { cookies } from 'next/headers';
+import Welcome from '../components/scenes/Welcome';
+import { getPublicView } from '../src/caseViews';
+import { CASE_PATH, loadOwnedGame } from './api/games/game';
 
-export default function Home() {
-  const router = useRouter();
-  const [error, setError] = useState('');
-
-  async function newGame() {
-    const res = await fetch('/api/games', { method: 'POST' }).catch(() => null);
-    if (!res?.ok) return setError('Could not start the game.');
-    router.push('/game/' + (await res.json()).id);
-  }
-
+export default async function Home() {
+  const id = (await cookies()).get('gameId')?.value;
+  const saved = id ? await loadOwnedGame(id) : undefined;
   return (
-    <main>
-      <h1>AI Murder Mystery</h1>
-      <button onClick={newGame}>New game</button>
-      <p role="alert">{error}</p>
-    </main>
+    <Welcome title={getPublicView(CASE_PATH).title} savedId={saved?.status === 'in_progress' ? saved.id : undefined} />
   );
 }

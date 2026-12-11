@@ -1,8 +1,8 @@
 import { asc, eq } from 'drizzle-orm';
 import { db } from '../../../../db/index';
-import { messages } from '../../../../db/schema';
+import { accusations, messages } from '../../../../db/schema';
 import { getPublicView } from '../../../../src/caseViews';
-import { CASE_PATH, MAX_QUESTIONS, errorResponse, loadCase, loadOwnedGame } from '../game';
+import { CASE_PATH, MAX_QUESTIONS, errorResponse, loadCase, loadClues, loadOwnedGame } from '../game';
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const game = await loadOwnedGame((await params).id);
@@ -14,6 +14,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     .where(eq(messages.gameId, game.id))
     .orderBy(asc(messages.id));
 
+  const accusation = await db
+    .select({ characterId: accusations.characterId })
+    .from(accusations)
+    .where(eq(accusations.gameId, game.id))
+    .get();
+
   const over = game.status !== 'in_progress';
   return Response.json({
     publicView: getPublicView(CASE_PATH),
@@ -21,6 +27,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     questionsUsed: game.questionsUsed,
     maxQuestions: MAX_QUESTIONS,
     messages: history,
+    clues: await loadClues(game.id),
+    caseFileSeen: game.caseFileSeen ?? false,
+    accusedId: accusation?.characterId ?? null,
     solution: over ? resultOf(game.status === 'won') : null,
   });
 }

@@ -1,27 +1,12 @@
-import { google, GoogleLanguageModelOptions } from '@ai-sdk/google';
 import { generateText, type ModelMessage } from 'ai';
+import { suspectModel } from './suspectModel';
 
 export async function askAiSuspect(question: string, modelId: string, systemPrompt: string, history: ModelMessage[] = []): Promise<SuspectReply> {
 
   const { text } = await generateText({
-    model: google(modelId),
-    providerOptions: {
-      google: {
-        thinkingConfig: {
-          thinkingLevel: 'low',
-          includeThoughts: false
-        },
-        safetySettings: [
-          {
-            category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-            threshold: 'BLOCK_MEDIUM_AND_ABOVE',
-          },
-        ],
-      } satisfies GoogleLanguageModelOptions,
-    },
+    ...suspectModel(modelId),
     system: systemPrompt,
     messages: [...history, { role: 'user', content: question }],
-    maxOutputTokens: 1000,
   })
 
   return parseSuspectReply(text);
