@@ -126,12 +126,14 @@ button:disabled { cursor: default; }
 
 /* questioning */
 .portrait { position: absolute; left: 2vw; bottom: 0; width: 44vw; height: 88dvh; transform-origin: 50% 100%; pointer-events: none; filter: drop-shadow(0 0 40px rgb(227 168 87 / 0.14)); }
-.chat { position: absolute; right: 3vw; top: 1.4rem; bottom: 1.4rem; width: min(46vw, 52em); display: flex; flex-direction: column; gap: 0.8rem; }
+/* No panel behind the chat: the shadow keeps the floating text readable. */
+.chat { --font-heading: var(--font-chat); --font-hand: var(--font-chat); position: absolute; right: 3vw; top: 1.4rem; bottom: 1.4rem; width: min(46vw, 52em); display: flex; flex-direction: column; gap: 0.8rem; font-family: var(--font-chat), cursive; text-shadow: 0 1px 4px #000; }
+.chat .button { background: none; }
 .chat header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .chat header h1 { font-size: 1.9em; }
 .chat header p { color: var(--sage-light); font-style: italic; }
 .chat header .button { white-space: nowrap; }
-.log { flex: 1; min-height: 0; padding: 0 1.2rem; background: linear-gradient(transparent, rgb(13 10 8 / 0.45) 30%); }
+.log { flex: 1; min-height: 0; padding: 0 1.2rem; }
 /* Messages start just above the input and grow upwards. */
 .log-inner { min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.9em; padding-block: 1rem; }
 .log p { max-width: 85%; overflow-wrap: anywhere; white-space: pre-wrap; }
