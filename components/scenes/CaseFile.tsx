@@ -31,6 +31,9 @@ export default function CaseFile({ state, game }: { state: GameState; game: Game
   const [firstVisit] = useState(!game.caseFileSeen);
   const [shown, setShown] = useState(firstVisit ? 0 : total);
   const caret = useRef<HTMLSpanElement>(null);
+  // The paper follows the typing until the reader scrolls up.
+  const follow = useRef(true);
+  const lastTop = useRef(0);
   const { markSeen } = state;
   const typing = shown < total;
 
@@ -41,13 +44,13 @@ export default function CaseFile({ state, game }: { state: GameState; game: Game
     const started = performance.now();
     const timer = setInterval(() => setShown((n) => {
       if (n >= total) clearInterval(timer);
-      return Math.max(n, Math.min(total, Math.floor((performance.now() - started) * 0.09)));
+      return Math.max(n, Math.min(total, Math.floor((performance.now() - started) * 0.5)));
     }), 50);
     return () => clearInterval(timer);
   }, [firstVisit, markSeen, total]);
 
   useEffect(() => {
-    if (typing) caret.current?.scrollIntoView({ block: 'nearest' });
+    if (typing && follow.current) caret.current?.scrollIntoView({ block: 'nearest' });
   }, [shown, typing]);
 
   let start = 0;
@@ -57,7 +60,18 @@ export default function CaseFile({ state, game }: { state: GameState; game: Game
       <Ambience />
       <div className="desk">
         {/* Focusable so the keyboard can scroll it. */}
-        <div className="paper scroll typed" tabIndex={0} role="region" aria-label="Case file">
+        <div
+          className="paper scroll typed"
+          tabIndex={0}
+          role="region"
+          aria-label="Case file"
+          onWheel={(e) => { if (e.deltaY < 0) follow.current = false; }}
+          onScroll={(e) => {
+            const top = e.currentTarget.scrollTop;
+            if (top < lastTop.current) follow.current = false;
+            lastTop.current = top;
+          }}
+        >
           {blocks.map(({ tag: Tag, text }, i) => {
             const count = Math.max(0, Math.min(text.length, shown - start));
             const here = typing && shown >= start && shown < start + text.length;
